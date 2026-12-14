@@ -797,6 +797,7 @@
             </div>
           </div>
         </header>
+        <div class="jv-header-spacer" id="jvHeaderSpacer"></div>
       `;
     }
 
@@ -948,6 +949,16 @@
     document.getElementById('jvContractModal')?.addEventListener('click', (e) => {
       if (e.target.id === 'jvContractModal') closeContractNote();
     });
+
+    function syncHeaderHeight() {
+      const hdr = document.getElementById('jvMainHeader');
+      const spc = document.getElementById('jvHeaderSpacer');
+      if (hdr && spc) {
+        spc.style.height = hdr.offsetHeight + 'px';
+      }
+    }
+    syncHeaderHeight();
+    window.addEventListener('resize', syncHeaderHeight, { passive: true });
 
     window.addEventListener('scroll', () => {
       const hdr = document.getElementById('jvMainHeader');

@@ -35,6 +35,10 @@ html {
   scroll-behavior: smooth;
 }
 
+section[id], [id] {
+  scroll-margin-top: 80px;
+}
+
 body {
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   background-color: var(--bg);
@@ -43,7 +47,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -73,18 +77,26 @@ a {
 }
 
 /* ==========================================================================
-   Unified Sticky Header & Navigation
+   Unified Fixed Header & Navigation
    ========================================================================== */
 .jv-header {
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--surface-border);
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
   z-index: 120;
   box-shadow: 0 1px 6px rgba(15, 23, 42, 0.04);
   transition: box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.jv-header-spacer {
+  height: 65px;
+  flex-shrink: 0;
 }
 
 .jv-header.scrolled {
