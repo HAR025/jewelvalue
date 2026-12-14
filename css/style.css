@@ -46,6 +46,28 @@ html {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Luxury Dark & Gold Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(8, 10, 15, 0.85);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.28);
+  border-radius: 9999px;
+  transition: background 0.2s ease;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 55, 0.6);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(212, 175, 55, 0.28) transparent;
+}
+
 body {
   min-height: 100vh;
   overflow-x: hidden;
@@ -514,6 +536,12 @@ body {
    Modals & Drawers
    ========================================================================== */
 
+body.modal-open {
+  overflow: hidden !important;
+  height: 100vh !important;
+  touch-action: none;
+}
+
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -527,6 +555,7 @@ body {
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.3s ease;
+  overscroll-behavior: contain;
 }
 
 .modal-backdrop.open {
@@ -537,17 +566,39 @@ body {
 .modal-container {
   width: 100%;
   max-width: 580px;
-  max-height: 90vh;
+  max-height: 92vh;
   overflow-y: auto;
-  padding: 34px;
+  padding: 26px 28px;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(212, 175, 55, 0.25) transparent;
+}
+
+/* Custom sleek gold scrollbar for modals */
+.modal-container::-webkit-scrollbar {
+  width: 5px;
+}
+
+.modal-container::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 12px 0;
+}
+
+.modal-container::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.25);
+  border-radius: 10px;
+}
+
+.modal-container::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 55, 0.6);
 }
 
 .modal-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 24px;
-  padding-bottom: 16px;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
   border-bottom: 1px solid var(--border-subtle);
 }
 

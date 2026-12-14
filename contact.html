@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — Bullion Trading Desk & Concierge | JewelValue</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cinzel:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/jv-shared.css">
+
+  <style>
+    .market-strip {
+      background: #0F172A;
+      color: #F8FAFC;
+      padding: 10px 24px;
+      font-size: 12px;
+      border-bottom: 1px solid #1E293B;
+    }
+    .market-strip-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .contact-hero {
+      background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+      color: #FFFFFF;
+      padding: 50px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #FBBF24;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      padding: 5px 14px;
+      border-radius: 9999px;
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-family: 'Cinzel', serif;
+      font-size: 36px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 34px auto 70px;
+      padding: 0 24px;
+      width: 100%;
+    }
+
+    .channels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .channel-card {
+      background: #FFFFFF;
+      border: 1px solid var(--surface-border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .channel-icon { font-size: 26px; margin-bottom: 10px; }
+    .channel-title { font-size: 12px; font-weight: 800; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.05em; }
+    .channel-value { font-size: 17px; font-weight: 800; color: var(--text-main); margin: 4px 0 8px; }
+    .channel-desc { font-size: 12.5px; color: var(--text-muted); line-height: 1.5; margin-bottom: 12px; }
+    .channel-link { font-size: 12.5px; font-weight: 700; color: var(--gold-dark); }
+    .channel-link.wa { color: var(--emerald); }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 24px;
+      margin-bottom: 30px;
+    }
+
+    .card {
+      background: #FFFFFF;
+      border: 1px solid var(--surface-border);
+      border-radius: 14px;
+      padding: 26px;
+    }
+
+    .card-title { font-size: 19px; font-weight: 800; margin-bottom: 4px; }
+    .card-subtitle { font-size: 13px; color: var(--text-muted); margin-bottom: 20px; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-group { margin-bottom: 14px; }
+    .form-label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 6px; color: var(--text-main); }
+    .form-control {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--surface-border);
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-family: inherit;
+      background: #FFFFFF;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 13px 20px;
+      background: var(--gold-dark);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+    }
+
+    .btn-submit:hover { background: #92400E; }
+
+    .alert-success {
+      display: none;
+      background: var(--emerald-bg);
+      border: 1px solid #A7F3D0;
+      color: #065F46;
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+
+    .info-list { display: flex; flex-direction: column; gap: 16px; }
+    .info-item { display: flex; gap: 14px; align-items: flex-start; }
+    .info-icon { font-size: 22px; flex-shrink: 0; }
+    .info-heading { font-size: 14px; font-weight: 800; margin-bottom: 3px; }
+    .info-text { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+
+    .faq-item {
+      background: #FFFFFF;
+      border: 1px solid var(--surface-border);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .faq-q {
+      padding: 15px 20px;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .faq-a {
+      padding: 0 20px 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      display: none;
+    }
+
+    .faq-item.open .faq-a { display: block; animation: fadeOverlay 0.2s ease; }
+    .faq-item.open .faq-icon { transform: rotate(180deg); }
+    .faq-icon { transition: transform 0.2s ease; font-size: 12px; color: var(--text-muted); }
+
+    @media (max-width: 860px) {
+      .contact-layout, .form-grid { grid-template-columns: 1fr; }
+      .hero-title { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="jv-header-mount"></div>
+
+  <div class="market-strip">
+    <div class="market-strip-inner">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="jv-pulse-dot"></span>
+        <span><strong>Bullion Desk Live:</strong> Mon–Fri 10:00 AM – 9:00 PM IST • Sat 10:00 AM – 6:00 PM IST</span>
+      </div>
+      <div>
+        GOLD 24K: <strong id="stripGoldRate" style="color:#FBBF24;font-family:ui-monospace,monospace;">₹15,120.00 / g</strong>
+        <span style="margin:0 8px;color:#475569;">|</span>
+        SILVER 999: <strong id="stripSilverRate" style="color:#34D399;font-family:ui-monospace,monospace;">₹206.65 / g</strong>
+      </div>
+    </div>
+  </div>
+
+  <section class="contact-hero">
+    <span class="hero-tag">Institutional Bullion Desk & Concierge</span>
+    <h1 class="hero-title">Direct Trade Support & Vault Assistance</h1>
+    <p style="font-size:15px;color:#94A3B8;max-width:620px;margin:0 auto;">
+      Connect directly with our Rajkot bullion settlement desk for bulk RTGS allocations, armored vault transit, or bespoke jewellery customization.
+    </p>
+  </section>
+
+  <main class="container">
+
+    <div class="channels-grid" data-reveal>
+      <div class="channel-card jv-card-lift">
+        <div class="channel-icon">📞</div>
+        <div class="channel-title">Bullion Trade Desk</div>
+        <div class="channel-value">+91 (0281) 246 8899</div>
+        <p class="channel-desc">Direct live-rate locking for 10g to 1kg+ institutional RTGS gold & silver orders.</p>
+        <a href="tel:+912812468899" class="channel-link">Call Trade Desk →</a>
+      </div>
+
+      <div class="channel-card jv-card-lift">
+        <div class="channel-icon">💬</div>
+        <div class="channel-title">Instant WhatsApp</div>
+        <div class="channel-value">+91 98980 12345</div>
+        <p class="channel-desc">Instant rate quotes, jewellery booking confirmation, and concierge assistance.</p>
+        <a href="https://wa.me/919898012345?text=Hi%20JewelValue,%20I%20have%20an%20enquiry%20regarding%20live%20bullion%20rates." target="_blank" class="channel-link wa">Open WhatsApp Chat →</a>
+      </div>
+
+      <div class="channel-card jv-card-lift">
+        <div class="channel-icon">🚚</div>
+        <div class="channel-title">Armored Delivery</div>
+        <div class="channel-value">1800 212 9999</div>
+        <p class="channel-desc">Brink's India insured doorstep bullion delivery tracking & biometric dispatch.</p>
+        <a href="profile.html" class="channel-link">Track in Profile →</a>
+      </div>
+
+      <div class="channel-card jv-card-lift">
+        <div class="channel-icon">✉️</div>
+        <div class="channel-title">Official Trade Email</div>
+        <div class="channel-value" style="font-size:15px;">trade@jewelvalue.com</div>
+        <p class="channel-desc">Contract notes, NABL audit verification, and corporate bullion tenders.</p>
+        <a href="mailto:trade@jewelvalue.com" class="channel-link">Send Email Inquiry →</a>
+      </div>
+    </div>
+
+    <div class="contact-layout" data-reveal>
+      <div class="card">
+        <h2 class="card-title">Send a Direct Trade Enquiry</h2>
+        <p class="card-subtitle">Our trade desk responds within 15 minutes during market hours.</p>
+
+        <div id="formSuccessAlert" class="alert-success">
+          <strong>✓ Enquiry Dispatched Successfully!</strong><br>
+          Priority Ticket: <strong id="ticketNum">#JV-TKT-82914</strong>.
+          <div style="margin-top:8px;">
+            <a id="waForwardBtn" href="#" target="_blank" style="display:inline-block;padding:6px 12px;background:#059669;color:#FFF;border-radius:6px;font-weight:700;font-size:12px;">Forward Ticket to WhatsApp →</a>
+          </div>
+        </div>
+
+        <form id="contactForm" onsubmit="submitContactForm(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Full Name *</label>
+              <input type="text" id="senderName" class="form-control" placeholder="e.g. Anand Mehta" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone / WhatsApp *</label>
+              <input type="tel" id="senderPhone" class="form-control" placeholder="+91 98250 12345" required>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Purpose of Enquiry</label>
+              <select id="enquiryType" class="form-control">
+                <option value="Physical 24K Gold Bar Booking">Physical 24K Gold Bar Booking</option>
+                <option value="999 Fine Silver Wholesale Trade">999 Fine Silver Wholesale Trade</option>
+                <option value="Haute Jewellery Order">Haute Jewellery Order</option>
+                <option value="Vault Custody & Delivery Dispatch">Vault Custody & Delivery Dispatch</option>
+                <option value="Institutional RTGS Account Setup">Institutional RTGS Account Setup</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Approximate Quantity / Budget</label>
+              <input type="text" id="approxWeight" class="form-control" placeholder="e.g. 10g Gold or ₹2 Lakhs">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Message / Delivery Specifications</label>
+            <textarea id="senderMsg" class="form-control" rows="4" placeholder="Enter delivery location, product name, or rate lock details..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-submit jv-btn-sheen">
+            <span>Send Direct Trade Enquiry</span>
+            <span>→</span>
+          </button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Corporate Headquarters & Vault</h2>
+        <p class="card-subtitle">Official bullion exchange hub and walk-in verification center.</p>
+
+        <div class="info-list">
+          <div class="info-item">
+            <div class="info-icon">📍</div>
+            <div>
+              <div class="info-heading">Bullion Market Office</div>
+              <div class="info-text">Palace Road, Bullion Market Square<br>Rajkot, Gujarat — 360001, India</div>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">⏰</div>
+            <div>
+              <div class="info-heading">Wholesale Trading Hours</div>
+              <div class="info-text">
+                <strong>Mon – Fri:</strong> 10:00 AM – 9:00 PM IST<br>
+                <strong>Saturday:</strong> 10:00 AM – 6:00 PM IST<br>
+                <strong>Sunday:</strong> Market Closed (Online Orders Queued)
+              </div>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">🛡️</div>
+            <div>
+              <div class="info-heading">Vault & Courier Custody</div>
+              <div class="info-text">Brink's India Secured Vaulting Facilities underwritten by Lloyd's of London with 100% transit insurance.</div>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">✨</div>
+            <div>
+              <div class="info-heading">Purity & Hallmarking Standards</div>
+              <div class="info-text">All gold shipments are certified 24K (99.9% pure) with NABL assay certificates and 6-digit BIS HUID laser engravings.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section data-reveal>
+      <h2 style="font-size: 20px; font-weight: 800; margin-bottom: 4px;">Frequently Asked Questions</h2>
+      <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 18px;">Quick guidance on trade settlement, physical delivery, and bullion lock-in.</div>
+
+      <div class="faq-item open">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span>How are wholesale bullion rates locked during booking?</span>
+          <span class="faq-icon">▼</span>
+        </div>
+        <div class="faq-a">
+          When you place a booking through our live rates terminal or via our trade desk, your rate is locked instantly against the live stream settlement rate and allocated directly into your Brink's Vault ledger.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span>What is the doorstep armored transit delivery timeline?</span>
+          <span class="faq-icon">▼</span>
+        </div>
+        <div class="faq-a">
+          Orders dispatched via Brink's India Armored Courier typically reach tier-1 metro cities within 24–48 hours and other pin codes within 3–4 business days with OTP & biometric receiver verification.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span>Can I redeem physical gold or jewellery directly from my portfolio balance?</span>
+          <span class="faq-icon">▼</span>
+        </div>
+        <div class="faq-a">
+          Yes. Any grams accumulated in your digital portfolio or Swarna SIP can be converted into Swiss minted bullion bars or redeemed inside the Jewellery Bag using "Pay with Vault Gold".
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span>Are all physical jewellery items 100% BIS Hallmarked?</span>
+          <span class="faq-icon">▼</span>
+        </div>
+        <div class="faq-a">
+          Every piece carries the mandatory Bureau of Indian Standards (BIS) Hallmark with unique 6-digit alphanumeric HUID laser etching, guaranteeing purity and full buyback parity.
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="jv-footer-mount"></div>
+
+  <script src="js/jv-core.js"></script>
+  <script>
+    JV.mountChrome('contact');
+    JV.startLiveTicker();
+
+    // Pre-fill investor name/phone for convenience
+    (function prefill() {
+      const p = JV.state.profile;
+      if (p?.name) document.getElementById('senderName').value = p.name;
+      if (p?.phone) document.getElementById('senderPhone').value = p.phone;
+    })();
+
+    function toggleFaq(el) {
+      el.parentElement.classList.toggle('open');
+    }
+
+    function submitContactForm(e) {
+      e.preventDefault();
+      const name = document.getElementById('senderName').value.trim();
+      const phone = document.getElementById('senderPhone').value.trim();
+      const type = document.getElementById('enquiryType').value;
+      const weight = document.getElementById('approxWeight').value.trim();
+      const msg = document.getElementById('senderMsg').value.trim();
+
+      const ticket = 'JV-TKT-' + Math.floor(10000 + Math.random() * 90000);
+      JV.state.inquiries.unshift({ ticket, name, phone, type, weight, msg, date: new Date().toLocaleDateString('en-IN') });
+      JV.saveState();
+
+      document.getElementById('ticketNum').textContent = '#' + ticket;
+      const waText = encodeURIComponent(`Hi JewelValue Trade Desk,\nName: ${name}\nPhone: ${phone}\nEnquiry: ${type}\nWeight/Budget: ${weight}\nNotes: ${msg}\nTicket: #${ticket}`);
+      document.getElementById('waForwardBtn').href = `https://wa.me/919898012345?text=${waText}`;
+      document.getElementById('formSuccessAlert').style.display = 'block';
+
+      JV.showToast(`Enquiry #${ticket} logged! Our trade desk will contact you shortly.`, 'success');
+      document.getElementById('approxWeight').value = '';
+      document.getElementById('senderMsg').value = '';
+    }
+
+    JV.onRatesUpdate((r) => {
+      document.getElementById('stripGoldRate').textContent = `${JV.formatINR(r.billGold24kRate1g, 2)} / g`;
+      document.getElementById('stripSilverRate').textContent = `${JV.formatINR(r.billSilverSiliRate1g, 2)} / g`;
+    });
+  </script>
+</body>
+</html>

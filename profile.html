@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Investor Profile, Swarna SIP & Vault Settings | JewelValue</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cinzel:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/jv-shared.css">
+
+  <style>
+    .container {
+      max-width: 1240px;
+      margin: 28px auto 64px;
+      padding: 0 24px;
+      width: 100%;
+    }
+
+    .profile-hero {
+      background: #FFFFFF;
+      border: 1px solid var(--surface-border);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      margin-bottom: 24px;
+    }
+
+    .profile-hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--surface-border);
+      margin-bottom: 22px;
+    }
+
+    .profile-identity {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .profile-avatar-lg {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+      color: #FBBF24;
+      border: 2px solid #F59E0B;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', serif;
+      font-size: 24px;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(217, 119, 6, 0.18);
+      flex-shrink: 0;
+    }
+
+    .kyc-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      background: var(--emerald-bg);
+      color: var(--emerald);
+      border: 1px solid #A7F3D0;
+    }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .summary-box {
+      background: #F8FAFC;
+      border: 1px solid var(--surface-border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .summary-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .summary-value {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tabs-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      background: #FFFFFF;
+      border: 1px solid var(--surface-border);
+      border-radius: 12px;
+      padding: 8px;
+    }
+
+    .tab-btn {
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      background: #F8FAFC;
+      color: var(--text-main);
+    }
+
+    .tab-btn.active {
+      background: #0F172A;
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
+    }
+
+    .tab-pane {
+      display: none;
+      animation: fadeOverlay 0.25s ease;
+    }
+
+    .tab-pane.active {
+      display: block;
+    }
+
+    .panel-card {
+      background: #FFFFFF;
+      border: 1px solid var(--surface-border);
+      border-radius: 14px;
+      padding: 26px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+      margin-bottom: 22px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 22px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--surface-border);
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      color: var(--text-main);
+      background: #FFFFFF;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.1);
+    }
+
+    .btn-primary {
+      padding: 11px 20px;
+      border-radius: 8px;
+      border: none;
+      background: var(--gold-dark);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: #92400E;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 1px solid var(--surface-border);
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #F8FAFC;
+      border-color: #CBD5E1;
+    }
+
+    .sip-banner {
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .addr-card {
+      border: 1px solid var(--surface-border);
+      border-radius: 10px;
+      padding: 16px;
+      background: #F8FAFC;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .addr-card.default {
+      background: #FFFDF7;
+      border-color: #FCD34D;
+    }
+
+    .sip-chip {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--surface-border);
+      background: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .sip-chip.active {
+      background: var(--gold-dark);
+      color: #FFFFFF;
+      border-color: var(--gold-dark);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .clean-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+
+    .clean-table th {
+      background: #F8FAFC;
+      padding: 11px 14px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--surface-border);
+    }
+
+    .clean-table td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--surface-border);
+    }
+
+    @media (max-width: 900px) {
+      .summary-strip { grid-template-columns: 1fr 1fr; }
+      .two-col, .form-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 540px) {
+      .summary-strip { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="jv-header-mount"></div>
+
+  <main class="container">
+
+    <!-- INVESTOR PROFILE HERO -->
+    <section class="profile-hero" data-reveal>
+      <div class="profile-hero-top">
+        <div class="profile-identity">
+          <div class="profile-avatar-lg" id="profAvatarLg">AM</div>
+          <div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <h1 style="font-size:22px;font-weight:800;color:var(--text-main);" id="profDisplayName">Anand V. Mehta</h1>
+              <span class="kyc-pill">✓ <span id="profKycBadge">KYC Verified</span></span>
+            </div>
+            <div style="font-size:13px;color:var(--text-muted);margin-top:4px;">
+              Account ID: <strong style="color:var(--text-main);" id="profAccountId">JV-8412-IN</strong> •
+              Brink's Locker: <strong style="color:var(--gold-dark);" id="profLockerId">JV-8412-BRINKS</strong>
+            </div>
+            <div style="font-size:12.5px;color:var(--text-muted);margin-top:2px;" id="profContactLine">
+              anand.mehta@jewelvalue.com • +91 98250 12345 • Rajkot, Gujarat
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn-primary jv-btn-sheen" onclick="openWalletModal('DEPOSIT')">+ Add Wallet Funds</button>
+          <a href="portfolio.html" class="btn-secondary">Open Portfolio Terminal ↗</a>
+          <button type="button" class="btn-secondary" onclick="confirmResetAccount()">↺ Reset Demo</button>
+        </div>
+      </div>
+
+      <div class="summary-strip">
+        <div class="summary-box">
+          <div class="summary-label">Allocated 24K Gold</div>
+          <div class="summary-value" style="color:var(--gold-dark);" id="profGoldGrams">14.850g</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:2px;" id="profGoldValue">₹2,24,532</div>
+        </div>
+        <div class="summary-box">
+          <div class="summary-label">Allocated 999 Silver</div>
+          <div class="summary-value" id="profSilverGrams">250.000g</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:2px;" id="profSilverValue">₹51,663</div>
+        </div>
+        <div class="summary-box">
+          <div class="summary-label">Cash Settlement Wallet</div>
+          <div class="summary-value" style="color:var(--emerald);" id="profCashBalance">₹1,25,000</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">Instant RTGS / UPI Ready</div>
+        </div>
+        <div class="summary-box">
+          <div class="summary-label">Swarna SIP Bonus Gold</div>
+          <div class="summary-value" style="color:var(--blue);" id="profSipBonus">+0.425g</div>
+          <div style="font-size:12px;color:var(--emerald);font-weight:700;margin-top:2px;" id="profSipStatusText">Active • ₹15,000/mo</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NAVIGATION TABS -->
+    <div class="tabs-bar" data-reveal>
+      <button type="button" class="tab-btn active" data-tab="identity" onclick="switchProfileTab('identity', this)">👤 Identity & KYC</button>
+      <button type="button" class="tab-btn" data-tab="sip" onclick="switchProfileTab('sip', this)">✨ Swarna SIP Builder</button>
+      <button type="button" class="tab-btn" data-tab="banking" onclick="switchProfileTab('banking', this)">🏦 Bank & Addresses</button>
+      <button type="button" class="tab-btn" data-tab="alerts" onclick="switchProfileTab('alerts', this)">🔔 Rate Alerts</button>
+      <button type="button" class="tab-btn" data-tab="orders" onclick="switchProfileTab('orders', this)">🚚 Orders & Deliveries</button>
+    </div>
+
+    <!-- TAB 1: IDENTITY & KYC -->
+    <section id="tab-identity" class="tab-pane active">
+      <div class="two-col">
+        <div class="panel-card">
+          <h2 style="font-size:18px;font-weight:800;margin-bottom:4px;">Investor Identity & Contact Details</h2>
+          <p style="font-size:13px;color:var(--text-muted);margin-bottom:20px;">Changes sync instantaneously across your contract notes, vault certificates, and header profile.</p>
+
+          <form onsubmit="saveProfileIdentity(event)">
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Full Legal Name (As per PAN)</label>
+                <input type="text" id="inpName" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email Address</label>
+                <input type="email" id="inpEmail" class="form-control" required>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Mobile / WhatsApp Number</label>
+                <input type="tel" id="inpPhone" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">City & State</label>
+                <input type="text" id="inpCity" class="form-control" required>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">PAN Number</label>
+                <input type="text" id="inpPan" class="form-control" style="text-transform:uppercase;">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Two-Factor Security (2FA)</label>
+                <select id="inpTwoFA" class="form-control">
+                  <option value="true">Enabled (OTP + Biometric Auth)</option>
+                  <option value="false">Standard Session Auth</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary jv-btn-sheen">Save Profile Changes</button>
+          </form>
+        </div>
+
+        <div class="panel-card">
+          <h2 style="font-size:18px;font-weight:800;margin-bottom:4px;">Vault & Compliance Credentials</h2>
+          <p style="font-size:13px;color:var(--text-muted);margin-bottom:18px;">Institutional custody & tax compliance verification status.</p>
+
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="background:#ECFDF5;border:1px solid #A7F3D0;border-radius:10px;padding:14px;">
+              <div style="font-size:12px;font-weight:800;color:var(--emerald);text-transform:uppercase;">✓ Aadhaar & PAN e-KYC Complete</div>
+              <div style="font-size:12.5px;color:#065F46;margin-top:4px;">Eligible for unlimited RTGS bullion purchases and physical armored deliveries.</div>
+            </div>
+
+            <div style="background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;padding:14px;">
+              <div style="font-size:12px;font-weight:800;color:#92400E;text-transform:uppercase;">🛡️ Brink's Allocated Locker</div>
+              <div style="font-size:14px;font-weight:800;color:var(--text-main);margin-top:4px;" id="credLockerId">JV-8412-BRINKS</div>
+              <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">100% insured underwritten by Lloyd's of London. Quarterly NABL audit verified.</div>
+            </div>
+
+            <div style="background:#F8FAFC;border:1px solid var(--surface-border);border-radius:10px;padding:14px;">
+              <div style="font-size:12px;font-weight:800;color:var(--text-main);text-transform:uppercase;">💎 Swarna Varsha 11+1 Privilege</div>
+              <div style="font-size:12.5px;color:var(--text-muted);margin-top:4px;">Pay 11 monthly installments and receive the 12th month free with 0% making charges on redemption.</div>
+              <button type="button" class="btn-secondary" style="margin-top:10px;font-size:12px;" onclick="switchProfileTab('sip', document.querySelector('[data-tab=sip]'))">Manage Swarna SIP →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SWARNA SIP WEALTH BUILDER -->
+    <section id="tab-sip" class="tab-pane">
+      <div class="sip-banner">
+        <div>
+          <span style="display:inline-block;padding:4px 10px;border-radius:9999px;background:rgba(251,191,36,0.18);color:#FCD34D;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;">
+            Auto-Compounding Gold Wealth
+          </span>
+          <h2 style="font-size:22px;font-weight:800;">Swarna SIP — Automatic 24K Bullion Accumulation</h2>
+          <p style="font-size:13px;color:#94A3B8;margin-top:4px;">Every monthly SIP installment receives an automatic +3% JewelValue bonus in pure 24K Swiss gold grams.</p>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:11px;color:#94A3B8;text-transform:uppercase;">Next Scheduled Auto-Debit</div>
+          <div style="font-size:18px;font-weight:800;color:#FBBF24;" id="sipNextDateLabel">05 Jan 2027</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel-card">
+          <h3 style="font-size:17px;font-weight:800;margin-bottom:14px;">Configure Monthly SIP Plan</h3>
+
+          <div class="form-group">
+            <label class="form-label">Select Monthly SIP Amount (INR)</label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+              <button type="button" class="sip-chip" onclick="setSipAmount(2500, this)">₹2,500</button>
+              <button type="button" class="sip-chip" onclick="setSipAmount(5000, this)">₹5,000</button>
+              <button type="button" class="sip-chip" onclick="setSipAmount(10000, this)">₹10,000</button>
+              <button type="button" class="sip-chip active" onclick="setSipAmount(15000, this)">₹15,000</button>
+              <button type="button" class="sip-chip" onclick="setSipAmount(25000, this)">₹25,000</button>
+              <button type="button" class="sip-chip" onclick="setSipAmount(50000, this)">₹50,000</button>
+            </div>
+            <input type="number" id="inpSipAmount" class="form-control" min="1000" step="500" oninput="updateSipPreview()">
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Auto-Debit Day</label>
+              <select id="inpSipDay" class="form-control">
+                <option value="1">1st of every month</option>
+                <option value="5">5th of every month</option>
+                <option value="10">10th of every month</option>
+                <option value="15">15th of every month</option>
+                <option value="25">25th of every month</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">SIP Plan Status</label>
+              <select id="inpSipEnabled" class="form-control">
+                <option value="true">Active (Auto-Accumulating)</option>
+                <option value="false">Paused</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;">
+            <button type="button" class="btn-secondary" onclick="saveSipConfig()">Save SIP Schedule</button>
+            <button type="button" class="btn-primary jv-btn-sheen" onclick="executeInstantSip()">⚡ Execute Instant SIP Now (+3% Bonus)</button>
+          </div>
+        </div>
+
+        <div class="panel-card" style="background:#FFFDF7;border-color:#FDE68A;">
+          <h3 style="font-size:17px;font-weight:800;margin-bottom:14px;">Live SIP Allocation Preview</h3>
+          <div style="display:flex;justify-content:space-between;margin-bottom:10px;font-size:13.5px;">
+            <span style="color:var(--text-muted);">Monthly Investment</span>
+            <strong id="sipPrevInr">₹15,000</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:10px;font-size:13.5px;">
+            <span style="color:var(--text-muted);">Live 24K Bill Rate</span>
+            <strong id="sipPrevRate">₹15,120.00 / g</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:10px;font-size:13.5px;">
+            <span style="color:var(--text-muted);">Base Gold Allocated</span>
+            <strong id="sipPrevBaseGrams">0.992g</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:12px;font-size:13.5px;">
+            <span style="color:var(--emerald);font-weight:700;">JewelValue +3% SIP Bonus</span>
+            <strong style="color:var(--emerald);" id="sipPrevBonusGrams">+0.030g</strong>
+          </div>
+          <div style="border-top:1px solid #FDE68A;padding-top:12px;display:flex;justify-content:space-between;align-items:baseline;">
+            <span style="font-weight:700;">Total Monthly Allocation</span>
+            <strong style="font-size:22px;color:var(--gold-dark);" id="sipPrevTotalGrams">1.022g / mo</strong>
+          </div>
+          <div style="margin-top:14px;padding:12px;background:#FFFFFF;border:1px solid var(--surface-border);border-radius:8px;font-size:12.5px;color:var(--text-muted);">
+            Estimated 12-Month Gold Accumulation: <strong style="color:var(--text-main);" id="sipPrevYearly">12.264g</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: BANKING & ADDRESSES -->
+    <section id="tab-banking" class="tab-pane">
+      <div class="two-col">
+        <div class="panel-card">
+          <h3 style="font-size:17px;font-weight:800;margin-bottom:4px;">RTGS / UPI Settlement Account</h3>
+          <p style="font-size:13px;color:var(--text-muted);margin-bottom:18px;">Used for instant bank payouts when you sell vault bullion.</p>
+
+          <form onsubmit="saveBankDetails(event)">
+            <div class="form-group">
+              <label class="form-label">Bank Name</label>
+              <input type="text" id="inpBankName" class="form-control" required>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Account Number (Masked / Full)</label>
+                <input type="text" id="inpBankAcc" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">IFSC Code</label>
+                <input type="text" id="inpIfsc" class="form-control" style="text-transform:uppercase;" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Verified UPI ID</label>
+              <input type="text" id="inpUpi" class="form-control" required>
+            </div>
+            <button type="submit" class="btn-primary">Update Settlement Bank</button>
+          </form>
+        </div>
+
+        <div class="panel-card">
+          <h3 style="font-size:17px;font-weight:800;margin-bottom:4px;">Armored Delivery Addresses</h3>
+          <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">Verified locations for Brink's India insured physical dispatch.</p>
+
+          <div id="addressesList"></div>
+
+          <form onsubmit="addNewAddress(event)" style="margin-top:16px;padding-top:16px;border-top:1px solid var(--surface-border);">
+            <div style="font-size:13px;font-weight:800;margin-bottom:10px;">Add New Delivery Address</div>
+            <div class="form-group">
+              <input type="text" id="newAddrLabel" class="form-control" placeholder="Label (e.g. Mumbai Office)" required>
+            </div>
+            <div class="form-group">
+              <textarea id="newAddrLine" class="form-control" rows="2" placeholder="Full street address, city, state & pincode" required></textarea>
+            </div>
+            <button type="submit" class="btn-secondary">+ Add Verified Address</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: LIVE RATE ALERTS -->
+    <section id="tab-alerts" class="tab-pane">
+      <div class="two-col">
+        <div class="panel-card">
+          <h3 style="font-size:17px;font-weight:800;margin-bottom:4px;">Active Bullion Price Alerts</h3>
+          <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">Automatic toast alerts trigger whenever the live feed crosses your target.</p>
+          <div id="alertsList"></div>
+        </div>
+
+        <div class="panel-card">
+          <h3 style="font-size:17px;font-weight:800;margin-bottom:14px;">Create New Price Alert</h3>
+          <form onsubmit="addRateAlert(event)">
+            <div class="form-group">
+              <label class="form-label">Commodity</label>
+              <select id="alertMetal" class="form-control">
+                <option value="GOLD_24K">GOLD 24K (per 10 grams)</option>
+                <option value="SILVER_999">SILVER 999 SILI (per 1 kg)</option>
+              </select>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Condition</label>
+                <select id="alertCond" class="form-control">
+                  <option value="below">Drops Below (≤)</option>
+                  <option value="above">Rises Above (≥)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Target Price (₹)</label>
+                <input type="number" id="alertTarget" class="form-control" placeholder="e.g. 150000" required>
+              </div>
+            </div>
+            <button type="submit" class="btn-primary">Create Live Alert</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: ORDERS & DELIVERIES -->
+    <section id="tab-orders" class="tab-pane">
+      <div class="panel-card">
+        <h3 style="font-size:17px;font-weight:800;margin-bottom:14px;">Armored Transit & Physical Deliveries</h3>
+        <div id="deliveriesList"></div>
+      </div>
+
+      <div class="panel-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+          <h3 style="font-size:17px;font-weight:800;">Recent Ledger Transactions</h3>
+          <a href="portfolio.html" class="btn-secondary" style="font-size:12px;">Full Ledger Terminal →</a>
+        </div>
+        <div class="table-wrap">
+          <table class="clean-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Date</th>
+                <th>Type</th>
+                <th>Instrument</th>
+                <th>Quantity</th>
+                <th>Total (INR)</th>
+                <th>Invoice</th>
+              </tr>
+            </thead>
+            <tbody id="profOrdersBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- WALLET FUNDS MODAL -->
+  <div class="jv-modal-overlay" id="walletModal">
+    <div class="jv-modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--surface-border);">
+        <h3 style="font-size:18px;font-weight:800;">Manage Settlement Wallet</h3>
+        <button type="button" onclick="closeWalletModal()" style="background:none;border:none;font-size:24px;cursor:pointer;">&times;</button>
+      </div>
+      <div style="background:#F8FAFC;border:1px solid var(--surface-border);border-radius:10px;padding:14px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:13px;color:var(--text-muted);">Available Wallet Balance</span>
+        <strong style="font-size:20px;color:var(--emerald);" id="modalWalletBal">₹1,25,000</strong>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Amount (INR)</label>
+        <input type="number" id="walletAmountInput" class="form-control" value="25000" min="500" step="500">
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <button type="button" class="btn-primary" onclick="processWalletAction('DEPOSIT')">+ Instant UPI Deposit</button>
+        <button type="button" class="btn-secondary" onclick="processWalletAction('WITHDRAW')">Withdraw to Bank</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="jv-footer-mount"></div>
+
+  <script src="js/jv-core.js"></script>
+  <script>
+    JV.mountChrome('profile');
+    JV.startLiveTicker();
+
+    function switchProfileTab(tabKey, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      document.getElementById('tab-' + tabKey)?.classList.add('active');
+    }
+
+    function renderProfilePage() {
+      const s = JV.state;
+      const p = s.profile;
+      const r = JV.rates;
+
+      const gold = JV.getGoldHolding();
+      const silver = JV.getSilverHolding();
+
+      const initials = (p.name || 'AM').trim().split(/\s+/).map(x => x[0]).slice(0, 2).join('').toUpperCase();
+      document.getElementById('profAvatarLg').textContent = initials;
+      document.getElementById('profDisplayName').textContent = p.name;
+      document.getElementById('profKycBadge').textContent = p.kycStatus;
+      document.getElementById('profAccountId').textContent = p.accountId;
+      document.getElementById('profLockerId').textContent = p.lockerId;
+      document.getElementById('credLockerId').textContent = p.lockerId;
+      document.getElementById('profContactLine').textContent = `${p.email} • ${p.phone} • ${p.city}`;
+
+      document.getElementById('profGoldGrams').textContent = JV.formatGrams(gold.grams);
+      document.getElementById('profGoldValue').textContent = JV.formatINR(gold.grams * r.billGold24kRate1g);
+      document.getElementById('profSilverGrams').textContent = JV.formatGrams(silver.grams);
+      document.getElementById('profSilverValue').textContent = JV.formatINR(silver.grams * r.billSilverSiliRate1g);
+      document.getElementById('profCashBalance').textContent = JV.formatINR(s.cashBalance);
+      document.getElementById('modalWalletBal').textContent = JV.formatINR(s.cashBalance);
+
+      document.getElementById('profSipBonus').textContent = `+${Number(p.sip.totalBonusGrams || 0).toFixed(3)}g`;
+      document.getElementById('profSipStatusText').textContent = `${p.sip.enabled ? 'Active' : 'Paused'} • ${JV.formatINR(p.sip.monthlyINR)}/mo`;
+
+      // Populate form inputs only if not currently focused
+      if (document.activeElement?.id !== 'inpName') document.getElementById('inpName').value = p.name;
+      if (document.activeElement?.id !== 'inpEmail') document.getElementById('inpEmail').value = p.email;
+      if (document.activeElement?.id !== 'inpPhone') document.getElementById('inpPhone').value = p.phone;
+      if (document.activeElement?.id !== 'inpCity') document.getElementById('inpCity').value = p.city;
+      if (document.activeElement?.id !== 'inpPan') document.getElementById('inpPan').value = p.pan;
+      document.getElementById('inpTwoFA').value = String(p.twoFA);
+
+      document.getElementById('inpSipAmount').value = p.sip.monthlyINR;
+      document.getElementById('inpSipDay').value = String(p.sip.dayOfMonth);
+      document.getElementById('inpSipEnabled').value = String(p.sip.enabled);
+      document.getElementById('sipNextDateLabel').textContent = p.sip.nextDate;
+      updateSipPreview();
+
+      if (document.activeElement?.id !== 'inpBankName') document.getElementById('inpBankName').value = p.bankName;
+      if (document.activeElement?.id !== 'inpBankAcc') document.getElementById('inpBankAcc').value = p.bankAccount;
+      if (document.activeElement?.id !== 'inpIfsc') document.getElementById('inpIfsc').value = p.ifsc;
+      if (document.activeElement?.id !== 'inpUpi') document.getElementById('inpUpi').value = p.upiId;
+
+      renderAddresses();
+      renderAlerts();
+      renderDeliveriesAndOrders();
+    }
+
+    function saveProfileIdentity(e) {
+      e.preventDefault();
+      const p = JV.state.profile;
+      p.name = document.getElementById('inpName').value.trim();
+      p.email = document.getElementById('inpEmail').value.trim();
+      p.phone = document.getElementById('inpPhone').value.trim();
+      p.city = document.getElementById('inpCity').value.trim();
+      p.pan = document.getElementById('inpPan').value.trim().toUpperCase();
+      p.twoFA = document.getElementById('inpTwoFA').value === 'true';
+      JV.saveState();
+      renderProfilePage();
+      JV.showToast('Investor profile updated and synced across your account.', 'success');
+    }
+
+    function setSipAmount(amt, btn) {
+      document.querySelectorAll('.sip-chip').forEach(c => c.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.getElementById('inpSipAmount').value = amt;
+      updateSipPreview();
+    }
+
+    function updateSipPreview() {
+      const amt = parseFloat(document.getElementById('inpSipAmount').value) || 15000;
+      const rate = JV.rates.billGold24kRate1g;
+      const baseG = amt / rate;
+      const bonusG = baseG * 0.03;
+      const totalG = baseG + bonusG;
+
+      document.getElementById('sipPrevInr').textContent = JV.formatINR(amt);
+      document.getElementById('sipPrevRate').textContent = `${JV.formatINR(rate, 2)} / g`;
+      document.getElementById('sipPrevBaseGrams').textContent = `${baseG.toFixed(3)}g`;
+      document.getElementById('sipPrevBonusGrams').textContent = `+${bonusG.toFixed(3)}g`;
+      document.getElementById('sipPrevTotalGrams').textContent = `${totalG.toFixed(3)}g / mo`;
+      document.getElementById('sipPrevYearly').textContent = `${(totalG * 12).toFixed(3)}g`;
+    }
+
+    function saveSipConfig() {
+      const sip = JV.state.profile.sip;
+      sip.monthlyINR = Math.max(1000, parseFloat(document.getElementById('inpSipAmount').value) || 15000);
+      sip.dayOfMonth = parseInt(document.getElementById('inpSipDay').value, 10) || 5;
+      sip.enabled = document.getElementById('inpSipEnabled').value === 'true';
+      sip.nextDate = `${String(sip.dayOfMonth).padStart(2, '0')} Jan 2027`;
+      JV.saveState();
+      renderProfilePage();
+      JV.showToast(`Swarna SIP updated: ${JV.formatINR(sip.monthlyINR)}/month.`, 'success');
+    }
+
+    function executeInstantSip() {
+      const amt = Math.max(1000, parseFloat(document.getElementById('inpSipAmount').value) || 15000);
+      if (JV.state.cashBalance < amt) {
+        JV.showToast(`Insufficient wallet cash (${JV.formatINR(JV.state.cashBalance)}). Add funds to execute SIP.`, 'error');
+        openWalletModal('DEPOSIT');
+        return;
+      }
+      const rate = JV.rates.billGold24kRate1g;
+      const baseG = amt / rate;
+      const bonusG = baseG * 0.03;
+      const totalG = +(baseG + bonusG).toFixed(3);
+
+      JV.state.cashBalance -= Math.round(amt);
+      JV.state.profile.sip.totalBonusGrams = +(Number(JV.state.profile.sip.totalBonusGrams || 0) + bonusG).toFixed(3);
+      JV.buyBullion('GOLD_24K', totalG, 'GOLD 24K (Swarna SIP +3% Bonus)', rate, 'SIP');
+      renderProfilePage();
+      JV.showToast(`Swarna SIP Executed! ${totalG.toFixed(3)}g (incl. +${bonusG.toFixed(3)}g bonus) added to Vault.`, 'success');
+    }
+
+    function saveBankDetails(e) {
+      e.preventDefault();
+      const p = JV.state.profile;
+      p.bankName = document.getElementById('inpBankName').value.trim();
+      p.bankAccount = document.getElementById('inpBankAcc').value.trim();
+      p.ifsc = document.getElementById('inpIfsc').value.trim().toUpperCase();
+      p.upiId = document.getElementById('inpUpi').value.trim();
+      JV.saveState();
+      JV.showToast('RTGS & UPI settlement details updated.', 'success');
+    }
+
+    function renderAddresses() {
+      const list = document.getElementById('addressesList');
+      const addrs = JV.state.profile.addresses || [];
+      list.innerHTML = addrs.map(a => `
+        <div class="addr-card ${a.isDefault ? 'default' : ''}">
+          <div>
+            <div style="font-size:13px;font-weight:800;color:var(--text-main);">
+              ${a.label} ${a.isDefault ? '<span class="badge-gold" style="margin-left:6px;">Default</span>' : ''}
+            </div>
+            <div style="font-size:12.5px;color:var(--text-muted);margin-top:4px;">${a.line}</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-shrink:0;">
+            ${!a.isDefault ? `<button type="button" class="btn-secondary" style="padding:5px 10px;font-size:11px;" onclick="setDefaultAddr('${a.id}')">Set Default</button>` : ''}
+            ${addrs.length > 1 ? `<button type="button" class="btn-secondary" style="padding:5px 10px;font-size:11px;color:var(--rose);" onclick="deleteAddr('${a.id}')">Remove</button>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function setDefaultAddr(id) {
+      JV.state.profile.addresses.forEach(a => a.isDefault = (a.id === id));
+      JV.saveState();
+      renderAddresses();
+      JV.showToast('Default armored delivery address updated.', 'success');
+    }
+
+    function deleteAddr(id) {
+      JV.state.profile.addresses = JV.state.profile.addresses.filter(a => a.id !== id);
+      if (JV.state.profile.addresses.length && !JV.state.profile.addresses.some(a => a.isDefault)) {
+        JV.state.profile.addresses[0].isDefault = true;
+      }
+      JV.saveState();
+      renderAddresses();
+    }
+
+    function addNewAddress(e) {
+      e.preventDefault();
+      const label = document.getElementById('newAddrLabel').value.trim();
+      const line = document.getElementById('newAddrLine').value.trim();
+      JV.state.profile.addresses.push({ id: 'addr-' + Date.now(), label, line, isDefault: false });
+      JV.saveState();
+      document.getElementById('newAddrLabel').value = '';
+      document.getElementById('newAddrLine').value = '';
+      renderAddresses();
+      JV.showToast('New verified delivery address saved.', 'success');
+    }
+
+    function renderAlerts() {
+      const box = document.getElementById('alertsList');
+      const alerts = JV.state.profile.rateAlerts || [];
+      if (!alerts.length) {
+        box.innerHTML = `<div style="color:var(--text-muted);font-size:13px;">No active price alerts configured.</div>`;
+        return;
+      }
+      box.innerHTML = alerts.map(al => `
+        <div class="addr-card ${al.active ? 'default' : ''}">
+          <div>
+            <div style="font-size:13.5px;font-weight:800;">${al.label}</div>
+            <div style="font-size:12.5px;color:var(--text-muted);margin-top:3px;">
+              Trigger when price ${al.condition === 'below' ? 'drops ≤' : 'rises ≥'} <strong style="color:var(--gold-dark);">${JV.formatINR(al.target)}</strong>
+            </div>
+            <div style="font-size:11px;margin-top:4px;font-weight:700;color:${al.triggered ? 'var(--emerald)' : 'var(--blue)'};">
+              ${al.triggered ? '✓ Triggered' : (al.active ? '● Monitoring Live Stream' : 'Paused')}
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn-secondary" style="padding:5px 10px;font-size:11px;" onclick="toggleAlert('${al.id}')">${al.active ? 'Pause' : 'Resume'}</button>
+            <button type="button" class="btn-secondary" style="padding:5px 10px;font-size:11px;color:var(--rose);" onclick="removeAlert('${al.id}')">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addRateAlert(e) {
+      e.preventDefault();
+      const metal = document.getElementById('alertMetal').value;
+      const cond = document.getElementById('alertCond').value;
+      const target = parseFloat(document.getElementById('alertTarget').value);
+      if (!target || target <= 0) return;
+      JV.state.profile.rateAlerts.push({
+        id: 'al-' + Date.now(),
+        metal,
+        label: metal === 'GOLD_24K' ? '24K Gold (10g)' : '999 Silver (1kg)',
+        condition: cond,
+        target,
+        active: true,
+        triggered: false
+      });
+      JV.saveState();
+      document.getElementById('alertTarget').value = '';
+      renderAlerts();
+      JV.showToast('Live price alert activated.', 'success');
+    }
+
+    function toggleAlert(id) {
+      const al = JV.state.profile.rateAlerts.find(a => a.id === id);
+      if (!al) return;
+      al.active = !al.active;
+      if (al.active) al.triggered = false;
+      JV.saveState();
+      renderAlerts();
+    }
+
+    function removeAlert(id) {
+      JV.state.profile.rateAlerts = JV.state.profile.rateAlerts.filter(a => a.id !== id);
+      JV.saveState();
+      renderAlerts();
+    }
+
+    function renderDeliveriesAndOrders() {
+      const dlvBox = document.getElementById('deliveriesList');
+      const dlvs = JV.state.deliveries || [];
+      dlvBox.innerHTML = dlvs.length ? dlvs.map(d => `
+        <div class="addr-card default">
+          <div>
+            <div style="font-size:13.5px;font-weight:800;">#${d.id} • ${d.item}</div>
+            <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">Weight: <strong>${Number(d.grams).toFixed(3)}g</strong> • To: ${d.address}</div>
+          </div>
+          <div style="text-align:right;">
+            <span style="display:inline-block;padding:3px 9px;border-radius:9999px;background:#ECFDF5;color:#059669;font-size:11px;font-weight:800;">${d.status}</span>
+            <div style="font-size:11.5px;color:var(--text-muted);margin-top:4px;">${d.eta}</div>
+          </div>
+        </div>
+      `).join('') : '<div style="color:var(--text-muted);font-size:13px;">No physical deliveries scheduled yet.</div>';
+
+      const tbody = document.getElementById('profOrdersBody');
+      tbody.innerHTML = JV.state.ledger.slice().reverse().slice(0, 12).map(row => `
+        <tr>
+          <td style="font-family:ui-monospace,monospace;font-weight:700;">#${row.orderId}</td>
+          <td style="color:var(--text-muted);font-size:12px;">${row.date}</td>
+          <td><span class="badge-gold">${row.type}</span></td>
+          <td style="font-weight:600;">${row.instrument}</td>
+          <td style="font-family:ui-monospace,monospace;font-weight:700;">${JV.formatGrams(row.grams)}</td>
+          <td style="font-weight:800;">${JV.formatINR(row.total)}</td>
+          <td><button type="button" class="btn-secondary" style="padding:4px 10px;font-size:11.5px;" onclick="JV.openContractNote('${row.orderId}')">📄 View</button></td>
+        </tr>
+      `).join('');
+    }
+
+    function openWalletModal() {
+      document.getElementById('modalWalletBal').textContent = JV.formatINR(JV.state.cashBalance);
+      document.getElementById('walletModal').classList.add('open');
+    }
+    function closeWalletModal() {
+      document.getElementById('walletModal').classList.remove('open');
+    }
+
+    function processWalletAction(mode) {
+      const amt = parseFloat(document.getElementById('walletAmountInput').value) || 0;
+      if (amt <= 0) {
+        JV.showToast('Enter a valid INR amount.', 'error');
+        return;
+      }
+      if (mode === 'DEPOSIT') {
+        JV.state.cashBalance = Math.round(JV.state.cashBalance + amt);
+        JV.showToast(`Added ${JV.formatINR(amt)} to your Settlement Wallet via UPI.`, 'success');
+      } else {
+        if (JV.state.cashBalance < amt) {
+          JV.showToast('Insufficient wallet balance for withdrawal.', 'error');
+          return;
+        }
+        JV.state.cashBalance = Math.round(JV.state.cashBalance - amt);
+        JV.showToast(`Withdrawal of ${JV.formatINR(amt)} initiated to ${JV.state.profile.bankAccount}.`, 'success');
+      }
+      JV.saveState();
+      closeWalletModal();
+      renderProfilePage();
+    }
+
+    function confirmResetAccount() {
+      JV.resetState();
+      renderProfilePage();
+    }
+
+    document.getElementById('walletModal')?.addEventListener('click', (e) => {
+      if (e.target.id === 'walletModal') closeWalletModal();
+    });
+
+    if (window.location.hash === '#sip') {
+      switchProfileTab('sip', document.querySelector('[data-tab="sip"]'));
+    }
+
+    JV.onRatesUpdate(() => {
+      renderProfilePage();
+    });
+    JV.onStateUpdate(() => {
+      renderProfilePage();
+    });
+  </script>
+</body>
+</html>

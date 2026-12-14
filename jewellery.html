@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fine Jewellery Collections — Handcrafted 24K Gold & 999 Silver | JewelValue</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cinzel:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/jv-shared.css">
+
+  <style>
+    .jewellery-hero {
+      background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+      color: #FFFFFF;
+      padding: 58px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .jewellery-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 30%, rgba(217, 119, 6, 0.16) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      max-width: 820px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-tagline {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #FBBF24;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      font-family: 'Cinzel', serif;
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+
+    .hero-desc {
+      font-size: 15px;
+      color: #94A3B8;
+      max-width: 640px;
+      margin: 0 auto 24px;
+      line-height: 1.6;
+    }
+
+    .live-rate-ticker-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      backdrop-filter: blur(8px);
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 36px auto 70px;
+      padding: 0 24px;
+      width: 100%;
+    }
+
+    .filter-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    .category-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cat-btn {
+      padding: 8px 16px;
+      border-radius: 9999px;
+      border: 1px solid var(--surface-border);
+      background: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+
+    .cat-btn:hover {
+      border-color: #CBD5E1;
+      color: var(--text-main);
+    }
+
+    .cat-btn.active {
+      background: var(--gold-dark);
+      border-color: var(--gold-dark);
+      color: #FFFFFF;
+    }
+
+    .collections-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 24px;
+    }
+
+    .collection-card {
+      background: #FFFFFF;
+      border: 1px solid var(--surface-border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-img-wrapper {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+      background: #0F172A;
+    }
+
+    .card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s var(--ease-spring);
+    }
+
+    .collection-card:hover .card-img {
+      transform: scale(1.06);
+    }
+
+    .badge-collection {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #FBBF24;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      backdrop-filter: blur(8px);
+    }
+
+    .badge-count {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      color: #0F172A;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 9999px;
+    }
+
+    .card-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .collection-title {
+      font-family: 'Cinzel', serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .collection-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+
+    .sub-preview-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .preview-pill {
+      font-size: 11px;
+      font-weight: 600;
+      color: #475569;
+      background: #F1F5F9;
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+
+    .collection-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 14px;
+      border-top: 1px solid var(--surface-border);
+      gap: 10px;
+    }
+
+    .start-price-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .start-price-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--gold-dark);
+      font-family: ui-monospace, monospace;
+    }
+
+    .btn-explore {
+      padding: 9px 15px;
+      border-radius: 8px;
+      background: #0F172A;
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: background 0.2s ease;
+    }
+
+    .btn-explore:hover {
+      background: var(--gold-dark);
+    }
+
+    @media (max-width: 768px) {
+      .hero-title { font-size: 28px; }
+      .collections-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="jv-header-mount"></div>
+
+  <section class="jewellery-hero">
+    <div class="hero-content">
+      <span class="hero-tagline">Exquisite Bullion Craftsmanship</span>
+      <h1 class="hero-title">Haute Jewellery & Bullion Collections</h1>
+      <p class="hero-desc">
+        Explore mastercrafted 24K pure gold heirlooms, bridal couture, modern minimalist essentials, and investment-grade Swiss bullion. Every piece is priced live with 100% transparent settlement rates.
+      </p>
+      <div class="live-rate-ticker-pill">
+        <span class="jv-pulse-dot"></span>
+        <span><strong>Live Rate Calibration:</strong></span>
+        <span>GOLD 24K: <strong id="heroLiveGoldRate" style="color: #FBBF24;">₹15,120.00 / g</strong></span>
+        <span>•</span>
+        <span>SILVER 999: <strong id="heroLiveSilverRate" style="color: #E2E8F0;">₹206.65 / g</strong></span>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <div class="filter-bar" data-reveal>
+      <div>
+        <h2 style="font-size: 22px; font-weight: 800;">Featured Collections (36 Designs)</h2>
+        <div style="font-size: 13px; color: var(--text-muted); margin-top: 2px;">Select any collection to explore sub-collections, add pieces to your bag, or redeem with vault gold</div>
+      </div>
+
+      <div class="category-pills">
+        <button type="button" class="cat-btn active" onclick="filterCollections('all', this)">All Collections (6)</button>
+        <button type="button" class="cat-btn" onclick="filterCollections('gold', this)">Pure 24K Gold</button>
+        <button type="button" class="cat-btn" onclick="filterCollections('bridal', this)">Bridal & Heritage</button>
+        <button type="button" class="cat-btn" onclick="filterCollections('silver', this)">999 Fine Silver</button>
+        <button type="button" class="cat-btn" onclick="filterCollections('bullion', this)">Swiss Minted</button>
+      </div>
+    </div>
+
+    <div class="collections-grid" id="collectionsGrid">
+
+      <!-- 1. Royal Heritage -->
+      <div class="collection-card jv-card-lift" data-category="gold bridal" data-reveal>
+        <div class="card-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=80" alt="The Royal Heritage Collection" class="card-img" loading="lazy">
+          <span class="badge-collection">24K Pure Temple Gold</span>
+          <span class="badge-count">6 Masterpieces</span>
+        </div>
+        <div class="card-body">
+          <div>
+            <h3 class="collection-title">The Royal Heritage Collection</h3>
+            <p class="collection-desc">Centuries-old Nakshi and Temple motifs brought to life in pure 24 Karat gold, inspired by Rajputana and South Indian dynasties.</p>
+            <div class="sub-preview-tags">
+              <span class="preview-pill">Maharani Collar</span>
+              <span class="preview-pill">Lakshmi Kasu Haar</span>
+              <span class="preview-pill">Peacock Jhumkas</span>
+              <span class="preview-pill">Temple Kada</span>
+            </div>
+          </div>
+          <div class="collection-meta">
+            <div>
+              <div class="start-price-label">Starting From</div>
+              <div class="start-price-val" id="startPrice-royal">₹2,26,576</div>
+            </div>
+            <a href="jewellery-detail.html?collection=royal-heritage" class="btn-explore jv-btn-sheen">View Sub-Collection →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Grand Bridal Couture -->
+      <div class="collection-card jv-card-lift" data-category="gold bridal" data-reveal>
+        <div class="card-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=700&q=80" alt="The Grand Bridal Couture" class="card-img" loading="lazy">
+          <span class="badge-collection">Heirloom Wedding Bullion</span>
+          <span class="badge-count">6 Bridal Pieces</span>
+        </div>
+        <div class="card-body">
+          <div>
+            <h3 class="collection-title">The Grand Bridal Couture</h3>
+            <p class="collection-desc">Magnificent bridal chokers, uncut Polki sets, and timeless heirloom ornaments designed for royal wedding celebrations.</p>
+            <div class="sub-preview-tags">
+              <span class="preview-pill">Guluband Choker</span>
+              <span class="preview-pill">Navratna Haar</span>
+              <span class="preview-pill">Polki Chandbali</span>
+              <span class="preview-pill">Hathphool</span>
+            </div>
+          </div>
+          <div class="collection-meta">
+            <div>
+              <div class="start-price-label">Starting From</div>
+              <div class="start-price-val" id="startPrice-bridal">₹2,47,444</div>
+            </div>
+            <a href="jewellery-detail.html?collection=bridal-couture" class="btn-explore jv-btn-sheen">View Sub-Collection →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Modern Minimalist -->
+      <div class="collection-card jv-card-lift" data-category="gold" data-reveal>
+        <div class="card-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=700&q=80" alt="Modern Minimalist Collection" class="card-img" loading="lazy">
+          <span class="badge-collection">Everyday Pure Gold</span>
+          <span class="badge-count">6 Modern Designs</span>
+        </div>
+        <div class="card-body">
+          <div>
+            <h3 class="collection-title">Modern Minimalist & Daily Luxury</h3>
+            <p class="collection-desc">Feather-light yet solid pure 24K gold geometric bands, stacking rings, and sleek paperclip chains curated for daily elegance.</p>
+            <div class="sub-preview-tags">
+              <span class="preview-pill">Geometric Band</span>
+              <span class="preview-pill">Paperclip Chain</span>
+              <span class="preview-pill">Bar Pendant</span>
+              <span class="preview-pill">Huggie Hoops</span>
+            </div>
+          </div>
+          <div class="collection-meta">
+            <div>
+              <div class="start-price-label">Starting From</div>
+              <div class="start-price-val" id="startPrice-minimalist">₹55,282</div>
+            </div>
+            <a href="jewellery-detail.html?collection=modern-minimalist" class="btn-explore jv-btn-sheen">View Sub-Collection →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Imperial Men's Bullion -->
+      <div class="collection-card jv-card-lift" data-category="gold bullion" data-reveal>
+        <div class="card-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=700&q=80" alt="Imperial Men's Bullion Collection" class="card-img" loading="lazy">
+          <span class="badge-collection">Solid 24K Men's Wear</span>
+          <span class="badge-count">6 Heavy Designs</span>
+        </div>
+        <div class="card-body">
+          <div>
+            <h3 class="collection-title">Imperial Men's Bullion Collection</h3>
+            <p class="collection-desc">Substantial 50g solid Miami Cuban chains, handcrafted royal Rudraksha kadas, and lion-crest signet rings for gentlemen.</p>
+            <div class="sub-preview-tags">
+              <span class="preview-pill">50g Miami Cuban</span>
+              <span class="preview-pill">Rudraksha Kada</span>
+              <span class="preview-pill">Lion Crest Ring</span>
+              <span class="preview-pill">Coin Bracelet</span>
+            </div>
+          </div>
+          <div class="collection-meta">
+            <div>
+              <div class="start-price-label">Starting From</div>
+              <div class="start-price-val" id="startPrice-mens">₹1,14,650</div>
+            </div>
+            <a href="jewellery-detail.html?collection=mens-bullion" class="btn-explore jv-btn-sheen">View Sub-Collection →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. 999 Pure Silver Artistry -->
+      <div class="collection-card jv-card-lift" data-category="silver" data-reveal>
+        <div class="card-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1618401471353-b98aedd04e11?auto=format&fit=crop&w=700&q=80" alt="999 Pure Silver Artistry" class="card-img" loading="lazy">
+          <span class="badge-collection">99.9% Fine Silver</span>
+          <span class="badge-count">6 Heirloom Artifacts</span>
+        </div>
+        <div class="card-body">
+          <div>
+            <h3 class="collection-title">999 Pure Silver Artistry</h3>
+            <p class="collection-desc">Traditional Indian puja sets, royal peacock dinner sets, filigree payals, and hand-embossed silver temple kalash in 999 silver.</p>
+            <div class="sub-preview-tags">
+              <span class="preview-pill">Peacock Dinner Set</span>
+              <span class="preview-pill">Puja Thali</span>
+              <span class="preview-pill">Silver Kalash</span>
+              <span class="preview-pill">Filigree Payal</span>
+            </div>
+          </div>
+          <div class="collection-meta">
+            <div>
+              <div class="start-price-label">Starting From</div>
+              <div class="start-price-val" id="startPrice-silver">₹27,031</div>
+            </div>
+            <a href="jewellery-detail.html?collection=pure-silver" class="btn-explore jv-btn-sheen">View Sub-Collection →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. Swiss Minted Bullion & Coins -->
+      <div class="collection-card jv-card-lift" data-category="bullion gold silver" data-reveal>
+        <div class="card-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1611591475819-79b8b73ff2f9?auto=format&fit=crop&w=700&q=80" alt="Swiss Minted Bullion & Coins" class="card-img" loading="lazy">
+          <span class="badge-collection">Certified Investment Bullion</span>
+          <span class="badge-count">6 Minted Ingots</span>
+        </div>
+        <div class="card-body">
+          <div>
+            <h3 class="collection-title">Swiss Minted Bullion & Coins</h3>
+            <p class="collection-desc">Valcambi Suisse, PAMP Fortuna, and MMTC-PAMP tamper-evident blister packaged gold & silver ingots with 0% making options.</p>
+            <div class="sub-preview-tags">
+              <span class="preview-pill">Valcambi 10g Bar</span>
+              <span class="preview-pill">PAMP 50g Fortuna</span>
+              <span class="preview-pill">MMTC-PAMP 20g</span>
+              <span class="preview-pill">Argor 100g Silver</span>
+            </div>
+          </div>
+          <div class="collection-meta">
+            <div>
+              <div class="start-price-label">Starting From</div>
+              <div class="start-price-val" id="startPrice-swiss">₹21,015</div>
+            </div>
+            <a href="jewellery-detail.html?collection=swiss-minted" class="btn-explore jv-btn-sheen">View Sub-Collection →</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <div id="jv-footer-mount"></div>
+
+  <script src="js/jv-core.js"></script>
+  <script>
+    JV.mountChrome('jewellery');
+    JV.startLiveTicker();
+
+    function filterCollections(category, btn) {
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      document.querySelectorAll('.collection-card').forEach(card => {
+        if (category === 'all' || card.dataset.category.includes(category)) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    JV.onRatesUpdate((r) => {
+      const g = r.billGold24kRate1g;
+      const s = r.billSilverSiliRate1g;
+      document.getElementById('heroLiveGoldRate').textContent = `${JV.formatINR(g, 2)} / g`;
+      document.getElementById('heroLiveSilverRate').textContent = `${JV.formatINR(s, 2)} / g`;
+
+      document.getElementById('startPrice-royal').textContent = JV.formatINR((14.8 * g) + 2800);
+      document.getElementById('startPrice-bridal').textContent = JV.formatINR((16.2 * g) + 2500);
+      document.getElementById('startPrice-minimalist').textContent = JV.formatINR((3.6 * g) + 850);
+      document.getElementById('startPrice-mens').textContent = JV.formatINR((7.5 * g) + 1250);
+      document.getElementById('startPrice-silver').textContent = JV.formatINR((125 * s) + 1200);
+      document.getElementById('startPrice-swiss').textContent = JV.formatINR((100 * s) + 350);
+    });
+  </script>
+</body>
+</html>

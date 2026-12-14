@@ -40,6 +40,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // Modals
   const vaultModal = document.getElementById('vaultModal');
   const cartModal = document.getElementById('cartModal');
+  const bookingModal = document.getElementById('bookingModal');
+  const profileModal = document.getElementById('profileModal');
   const toastCapsule = document.getElementById('toastCapsule');
   const toastMessage = document.getElementById('toastMessage');
 
@@ -61,45 +63,69 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 4000);
   }
 
-  // Master Formula Calculation: (Spot / 31.1035) * USD_INR * 10 + 16.5% duty
-  function computeFormulaValues(spotUSD, usdInr) {
-    const troyGrams = DATA.formulaConfig.troyOunceGrams; // 31.1035
-    const dutyRate = DATA.formulaConfig.importDutyPercent / 100; // 0.165 (16.5%)
+  // Dynamic 24h % change from market baseline
+  function computeMarketChange(current10g) {
+    const base10g = DATA.marketBaseline?.landed10g || 147550.00;
+    const diff = current10g - base10g;
+    const pct = (diff / base10g) * 100;
+    return {
+      percent: pct,
+      formatted: (pct >= 0 ? '+' : '') + pct.toFixed(2) + '%',
+      isPositive: pct >= 0
+    };
+  }
 
-    // Step 1: Live dollar rate / 31.1035 gram of 1 troy
-    const usdPerGram = spotUSD / troyGrams;
+  // Dynamic Master Formula: Real-time Wholesale Bullion Bill Rate (Rajkot GOLD 999 IMP RTGS + 500)
+  function computeFormulaValues(spotUSD, usdInr, bullionData) {
+    const bullionCfg = DATA.bullionFeedConfig || DATA.banshreeConfig;
+    let landed10g, landedPerGram24k, inr10gBase, inrPerGramBase, usdPerGram;
 
-    // Step 2: Multiply by live dollar-inr price
-    const inrPerGramBase = usdPerGram * usdInr;
+    if (bullionCfg && bullionCfg.enabled) {
+      const raw10g = (bullionData && (bullionData.bullionRaw10g || bullionData.banshreeRaw10g)) || bullionCfg.lastBullionRaw || 150700;
+      const spread = bullionCfg.spread || 500;
+      landed10g = raw10g + spread; // e.g. 150700 + 500 = 151200 (Wholesale RTGS is bill rate with GST already included)
+      landedPerGram24k = +(landed10g / 10).toFixed(2); // 15120.00 / gram
+      inr10gBase = +(landed10g / 1.03).toFixed(2); // Net pure metal pre-GST (146796.12)
+      inrPerGramBase = +(inr10gBase / 10).toFixed(2);
+      usdPerGram = (spotUSD || 4165.48) / DATA.formulaConfig.troyOunceGrams;
+    } else {
+      const troyGrams = DATA.formulaConfig.troyOunceGrams;
+      const dutyRate = DATA.formulaConfig.importDutyPercent / 100;
+      usdPerGram = (spotUSD || DATA.formulaState.goldSpotUSD) / troyGrams;
+      inrPerGramBase = usdPerGram * (usdInr || DATA.formulaState.usdInrRate);
+      inr10gBase = inrPerGramBase * 10;
+      const duty10g = inr10gBase * dutyRate;
+      landed10g = Math.round(inr10gBase + duty10g);
+      landedPerGram24k = +(landed10g / 10).toFixed(2);
+    }
 
-    // Step 3: Multiply by 10 (value per 10 grams)
-    const inr10gBase = inrPerGramBase * 10;
-
-    // Step 4: Add + 16.5% customs duty
-    const duty10g = inr10gBase * dutyRate;
-    const landed10g = inr10gBase + duty10g; // or inr10gBase * 1.165
-
-    // Per gram landed 24K rate
-    const landedPerGram24k = landed10g / 10;
+    // Dynamic 24h market delta
+    const delta = computeMarketChange(landed10g);
 
     formula = {
-      goldSpotUSD: spotUSD,
-      usdInrRate: usdInr,
+      goldSpotUSD: spotUSD || DATA.formulaState.goldSpotUSD,
+      usdInrRate: usdInr || DATA.formulaState.usdInrRate,
       usdPerGram: usdPerGram,
       inrPerGramBase: inrPerGramBase,
       inr10gBase: inr10gBase,
-      duty10g: duty10g,
       landed10g: landed10g,
-      landedPerGram24k: landedPerGram24k
+      landedPerGram24k: landedPerGram24k,
+      delta: delta,
+      source: 'National Bullion Live'
     };
 
-    // Update Live Rates in Store
+    // Update Live Rates in Store (All dynamic inclusive of 3% GST)
     liveRates['24K'].buyINR = landedPerGram24k;
-    liveRates['24K'].sellINR = landedPerGram24k * 0.99;
-    liveRates['22K'].buyINR = landedPerGram24k * (22 / 24);
-    liveRates['22K'].sellINR = (landedPerGram24k * (22 / 24)) * 0.99;
-    liveRates['18K'].buyINR = landedPerGram24k * (18 / 24);
-    liveRates['18K'].sellINR = (landedPerGram24k * (18 / 24)) * 0.99;
+    liveRates['24K'].sellINR = +(landedPerGram24k * 0.99).toFixed(2);
+    liveRates['24K'].change24h = delta.percent;
+
+    liveRates['22K'].buyINR = +(landedPerGram24k * (22 / 24)).toFixed(2);
+    liveRates['22K'].sellINR = +(liveRates['22K'].buyINR * 0.99).toFixed(2);
+    liveRates['22K'].change24h = delta.percent;
+
+    liveRates['18K'].buyINR = +(landedPerGram24k * (18 / 24)).toFixed(2);
+    liveRates['18K'].sellINR = +(liveRates['18K'].buyINR * 0.99).toFixed(2);
+    liveRates['18K'].change24h = delta.percent;
 
     updateLiveRatesCards();
     renderRatesStream();
@@ -127,62 +153,93 @@ document.addEventListener('DOMContentLoaded', () => {
     if (rate18k10gElem) rate18k10gElem.textContent = formatMoney(rate18k10g);
     if (rate18kPerGramElem) rate18kPerGramElem.textContent = formatMoney(rate18k1g, true) + '/g';
 
+    const deltaElem24 = document.getElementById('delta24k');
+    const deltaElem22 = document.getElementById('delta22k');
+    const deltaElem18 = document.getElementById('delta18k');
+
+    if (formula.delta) {
+      [deltaElem24, deltaElem22, deltaElem18].forEach(elem => {
+        if (elem) {
+          elem.textContent = formula.delta.formatted;
+          elem.style.color = formula.delta.isPositive ? '#34D399' : '#FB7185';
+          elem.style.borderColor = formula.delta.isPositive ? 'rgba(52, 211, 153, 0.3)' : 'rgba(251, 113, 133, 0.3)';
+        }
+      });
+    }
+
     if (ratesLiveIndicatorElem) {
-      const now = new Date();
       ratesLiveIndicatorElem.innerHTML = `
-        <span style="width: 8px; height: 8px; border-radius: 50%; background: #34D399; display: inline-block; box-shadow: 0 0 10px #34D399;"></span>
-        Live (${now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })})
+        <span style="width: 8px; height: 8px; border-radius: 50%; background: #34D399; display: inline-block; box-shadow: 0 0 10px #34D399; animation: pulse 2s infinite;"></span>
+        Live Bullion Feed (999 Imp RTGS)
       `;
     }
   }
 
-  // Fetch Live Rates via Public APIs
-  async function fetchLiveDollarAndInrRates() {
-    if (refreshRatesBtn) {
+  // Fetch Live Rates directly from Wholesale Bullion Feed
+  async function fetchLiveDollarAndInrRates(isManual = false) {
+    if (refreshRatesBtn && isManual) {
       refreshRatesBtn.disabled = true;
-      refreshRatesBtn.textContent = 'Updating...';
+      refreshRatesBtn.textContent = 'Syncing...';
     }
 
-    let fetchedSpot = formula.goldSpotUSD;
-    let fetchedUsdInr = formula.usdInrRate;
+    let bullionData = null;
 
+    // Strategy 1: Fast local server proxy (/api/live-rates)
     try {
-      // 1. Fetch USD to INR live rate
-      const inrRes = await fetch('https://open.er-api.com/v6/latest/USD');
-      if (inrRes.ok) {
-        const inrData = await inrRes.json();
-        if (inrData.rates && inrData.rates.INR) {
-          fetchedUsdInr = inrData.rates.INR;
+      const res = await fetch('/api/live-rates', { cache: 'no-store' });
+      if (res.ok) {
+        const json = await res.json();
+        if (json.success && (json.bullionRaw10g > 0 || json.banshreeRaw10g > 0)) {
+          bullionData = json;
         }
       }
     } catch (e) {
-      console.warn('USD/INR fetch fallback:', e);
+      console.warn('Local proxy rate fetch note:', e);
     }
 
-    try {
-      // 2. Fetch Live Gold Spot price in USD
-      const goldRes = await fetch('https://api.gold-api.com/price/XAU');
-      if (goldRes.ok) {
-        const goldData = await goldRes.json();
-        if (goldData.price) {
-          fetchedSpot = goldData.price;
-        }
-      } else {
-        // Fallback to CoinGecko PAX Gold Spot
-        const fallbackRes = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=pax-gold&vs_currencies=usd');
-        if (fallbackRes.ok) {
-          const fbData = await fallbackRes.json();
-          if (fbData['pax-gold']?.usd) {
-            fetchedSpot = fbData['pax-gold'].usd;
+    // Strategy 2: Direct browser client streaming fetch from upstream server
+    if (!bullionData) {
+      try {
+        const directRes = await fetch('https://bcast.banshreebullion.com:7768/VOTSBroadcastStreaming/Services/xml/GetLiveRateByTemplateID/banshree', { cache: 'no-store' });
+        if (directRes.ok) {
+          const text = await directRes.text();
+          const lines = text.split(/\r?\n/);
+          let raw10g = null, spot = 4165.48, inr = 94.969;
+          for (const l of lines) {
+            const cols = l.split('\t');
+            if (cols.length < 5) continue;
+            const name = cols[2];
+            if (name && name.includes('GOLD 999 IMP RTGS')) {
+              raw10g = parseFloat(cols[4]) || parseFloat(cols[5]);
+            } else if (name && name.includes('GOLD SPOT')) {
+              spot = parseFloat(cols[3]) || parseFloat(cols[4]);
+            } else if (name && name.includes('INR')) {
+              inr = parseFloat(cols[3]) || parseFloat(cols[4]);
+            }
+          }
+          if (raw10g > 0) {
+            bullionData = {
+              bullionRaw10g: raw10g,
+              goldSpotUSD: spot,
+              usdInr: inr
+            };
           }
         }
+      } catch (e) {
+        console.warn('Direct stream fetch fallback note:', e);
       }
-    } catch (e) {
-      console.warn('Gold spot fetch fallback:', e);
     }
 
-    computeFormulaValues(fetchedSpot, fetchedUsdInr);
-    showToast(`Updated live rates: Gold $${fetchedSpot.toFixed(2)}/oz • USD/INR ₹${fetchedUsdInr.toFixed(2)} • 10g + 16.5% Duty`);
+    if (bullionData) {
+      const cfg = DATA.bullionFeedConfig || DATA.banshreeConfig;
+      if (cfg) {
+        cfg.lastBullionRaw = bullionData.bullionRaw10g || bullionData.banshreeRaw10g;
+      }
+      computeFormulaValues(bullionData.goldSpotUSD, bullionData.usdInr, bullionData);
+      if (isManual) {
+        showToast(`Live Bill Rate Synced: ₹${formatMoney(formula.landed10g)}/10g (GST Included)`);
+      }
+    }
 
     if (refreshRatesBtn) {
       refreshRatesBtn.disabled = false;
@@ -190,23 +247,26 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Render Top Floating Rates Stream in INR
+  // Render Top Floating Rates Stream in INR (Incl. 3% GST)
   function renderRatesStream() {
     if (!ratesStreamContainer) return;
     const karats = ['24K', '22K', '18K', 'SILVER'];
     ratesStreamContainer.innerHTML = karats.map(k => {
       const item = liveRates[k];
+      const deltaVal = typeof item.change24h === 'number' ? item.change24h : 0;
+      const deltaFormatted = (deltaVal >= 0 ? '+' : '') + deltaVal.toFixed(2) + '%';
+      const deltaColor = deltaVal >= 0 ? '#34D399' : '#FB7185';
       return `
         <div class="rate-item">
           <span class="rate-karat">${item.label}:</span>
-          <span class="rate-val">${formatMoney(item.buyINR, true)}/g</span>
-          <span class="rate-badge">+${item.change24h}%</span>
+          <span class="rate-val">${formatMoney(item.buyINR, true)}/g <small style="font-size: 10px; opacity: 0.7;">(incl. GST)</small></span>
+          <span class="rate-badge" style="color: ${deltaColor}; border-color: ${deltaColor}40;">${deltaFormatted}</span>
         </div>
       `;
     }).join('<span style="color: rgba(255,255,255,0.2)">•</span>');
   }
 
-  // Update Vault UI
+  // Update Vault & Portfolio UI
   function updateVaultUI() {
     if (vaultPillGrams) {
       vaultPillGrams.textContent = `${vault.grams.toFixed(3)}g`;
@@ -215,12 +275,26 @@ document.addEventListener('DOMContentLoaded', () => {
     const modalGrams = document.getElementById('modalVaultGrams');
     const modalValue = document.getElementById('modalVaultValue');
     const historyList = document.getElementById('modalVaultHistory');
+    const valINR = vault.grams * (liveRates['24K']?.buyINR || 15120);
 
     if (modalGrams) modalGrams.textContent = `${vault.grams.toFixed(3)} grams`;
     if (modalValue) {
-      const valINR = vault.grams * liveRates['24K'].buyINR;
       modalValue.textContent = formatMoney(valINR);
     }
+
+    // On-page My Portfolio section elements
+    const portGrams = document.getElementById('portfolioGramsMain');
+    const portValue = document.getElementById('portfolioValueMain');
+    const portRate = document.getElementById('portfolioRatePerGram');
+    if (portGrams) portGrams.textContent = `${vault.grams.toFixed(3)}g`;
+    if (portValue) portValue.textContent = formatMoney(valINR);
+    if (portRate) portRate.textContent = `₹${formatMoney(liveRates['24K']?.buyINR || 15120)}/g`;
+
+    // Profile modal elements
+    const profGrams = document.getElementById('profileModalGrams');
+    const profValue = document.getElementById('profileModalValuation');
+    if (profGrams) profGrams.textContent = `${vault.grams.toFixed(3)} grams`;
+    if (profValue) profValue.textContent = formatMoney(valINR);
 
     if (historyList) {
       historyList.innerHTML = vault.history.map(item => `
@@ -268,8 +342,9 @@ document.addEventListener('DOMContentLoaded', () => {
     let sumWeight = 0;
 
     cartItemsList.innerHTML = cart.map(item => {
-      const karatRateINR = liveRates[item.purity]?.buyINR || liveRates['24K'].buyINR;
-      const metalINR = item.weightGrams * karatRateINR;
+      const karatRateWithGST = liveRates[item.purity]?.buyINR || liveRates['24K'].buyINR;
+      const baseKaratRate = karatRateWithGST / 1.03; // Pre-GST base metal
+      const metalINR = item.weightGrams * baseKaratRate;
       const makingINR = metalINR * (item.makingChargePercent / 100);
       const diamondINR = (item.diamondCarat || 0) * 95000;
       const itemTotalINR = (metalINR + makingINR + diamondINR) * 1.03;
@@ -323,32 +398,46 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Calculate Precision Valuation in INR
+  // Calculate Precision Pure Gold Investment in INR (Zero Extra Fees)
   function updateValuationCalculator() {
     if (!calcWeightSlider) return;
 
     const weightGrams = parseFloat(calcWeightSlider.value) || 10;
     const selectedKarat = calcKaratSelector ? calcKaratSelector.value : '24K';
-    const makingPercent = calcMakingSlider ? parseFloat(calcMakingSlider.value) : 10;
 
     if (calcWeightValue) calcWeightValue.textContent = `${weightGrams.toFixed(1)}g`;
-    if (calcMakingValue) calcMakingValue.textContent = `${makingPercent}%`;
 
-    const karatRateINR = liveRates[selectedKarat]?.buyINR || liveRates['24K'].buyINR;
-    const metalValINR = weightGrams * karatRateINR;
-    const makingValINR = metalValINR * (makingPercent / 100);
-    const subtotalINR = metalValINR + makingValINR;
-    const taxValINR = subtotalINR * 0.03; // 3% GST
-    const totalValINR = subtotalINR + taxValINR;
+    const karatRateWithGST = liveRates[selectedKarat]?.buyINR || liveRates['24K'].buyINR;
+    const totalValINR = weightGrams * karatRateWithGST;
+    const metalValINR = totalValINR / 1.03; // Net pure metal before 3% GST
+    const taxValINR = totalValINR - metalValINR; // Exactly 3% GST
 
-    if (calcMetalValue) calcMetalValue.textContent = formatMoney(metalValINR);
-    if (calcMakingCharges) calcMakingCharges.textContent = formatMoney(makingValINR);
-    if (calcTaxValue) calcTaxValue.textContent = formatMoney(taxValINR);
+    const calcLiveRatePerGram = document.getElementById('calcLiveRatePerGram');
+    if (calcLiveRatePerGram) {
+      calcLiveRatePerGram.textContent = `${formatMoney(karatRateWithGST, true)} / g`;
+    }
+
+    const calcWeightSummary = document.getElementById('calcWeightSummary');
+    if (calcWeightSummary) {
+      calcWeightSummary.textContent = `${weightGrams.toFixed(3)} grams`;
+    }
+
+    if (calcMakingCharges) calcMakingCharges.innerHTML = '<span style="color: var(--emerald); font-weight: 700;">₹0 (Free • 0%)</span>';
     if (calcTotalValue) calcTotalValue.textContent = formatMoney(totalValINR);
 
+    const btnLiveTotal = document.getElementById('calcBtnLiveTotal');
+    if (btnLiveTotal) {
+      btnLiveTotal.textContent = formatMoney(totalValINR);
+    }
+
     if (calcGramsEquivalent) {
-      const equivalent24k = (totalValINR / liveRates['24K'].sellINR).toFixed(3);
-      calcGramsEquivalent.textContent = `${equivalent24k} grams`;
+      calcGramsEquivalent.textContent = `${weightGrams.toFixed(3)}g Pure`;
+    }
+
+    // Projected 3-Year Value at historical gold CAGR of +13.8% p.a. (1.138^3 ≈ 1.474)
+    const projected3Y = document.getElementById('calcProjected3Y');
+    if (projected3Y) {
+      projected3Y.textContent = formatMoney(totalValINR * 1.474);
     }
   }
 
@@ -357,8 +446,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!productsGrid) return;
 
     productsGrid.innerHTML = DATA.products.map(product => {
-      const karatRateINR = liveRates[product.purity]?.buyINR || liveRates['24K'].buyINR;
-      const baseMetalCostINR = product.weightGrams * karatRateINR;
+      const karatRateWithGST = liveRates[product.purity]?.buyINR || liveRates['24K'].buyINR;
+      const baseKaratRate = karatRateWithGST / 1.03; // Pre-GST base metal
+      const baseMetalCostINR = product.weightGrams * baseKaratRate;
       const makingChargesINR = baseMetalCostINR * (product.makingChargePercent / 100);
       const diamondCostINR = (product.diamondCarat || 0) * 95000;
       const totalINR = (baseMetalCostINR + makingChargesINR + diamondCostINR) * 1.03;
@@ -454,19 +544,50 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Modal Helpers
+  // Modal Helpers (with Background Scroll Lock)
   function openModal(modal) {
-    if (modal) modal.classList.add('open');
+    if (modal) {
+      modal.classList.add('open');
+      document.body.classList.add('modal-open');
+    }
   }
 
   function closeModal(modal) {
-    if (modal) modal.classList.remove('open');
+    if (modal) {
+      modal.classList.remove('open');
+      if (!document.querySelector('.modal-backdrop.open')) {
+        document.body.classList.remove('modal-open');
+      }
+    }
   }
 
-  // Navigation Modals
+  // Navigation & Action Modals
   document.getElementById('openVaultBtn')?.addEventListener('click', () => {
     updateVaultUI();
     openModal(vaultModal);
+  });
+
+  document.getElementById('openProfileBtn')?.addEventListener('click', () => {
+    updateVaultUI();
+    openModal(profileModal);
+  });
+
+  document.getElementById('profileViewVaultBtn')?.addEventListener('click', () => {
+    closeModal(profileModal);
+    updateVaultUI();
+    openModal(vaultModal);
+  });
+
+  document.getElementById('sectionOpenVaultBtn')?.addEventListener('click', () => {
+    updateVaultUI();
+    openModal(vaultModal);
+  });
+
+  document.getElementById('navPortfolioLink')?.addEventListener('click', (e) => {
+    const portfolioSec = document.getElementById('my-portfolio');
+    if (portfolioSec) {
+      portfolioSec.scrollIntoView({ behavior: 'smooth' });
+    }
   });
 
   document.getElementById('openCartBtn')?.addEventListener('click', () => {
@@ -474,14 +595,32 @@ document.addEventListener('DOMContentLoaded', () => {
     openModal(cartModal);
   });
 
+  // Global contact submission handler
+  window.handleContactSubmit = function(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    const name = document.getElementById('contactName')?.value || 'Investor';
+    const phone = document.getElementById('contactPhone')?.value || '';
+    const qty = document.getElementById('contactQuantity')?.value || '10g';
+    
+    showToast(`Thank you, ${name}! Your inquiry for ${qty} has been dispatched to our bullion trading desk.`);
+    const form = document.getElementById('contactInquiryForm');
+    if (form) form.reset();
+  };
+
+  let currentPendingOrder = null;
+  const bookingFormView = document.getElementById('bookingFormView');
+  const bookingSuccessView = document.getElementById('bookingSuccessView');
+
   document.querySelectorAll('.modal-close-trigger').forEach(trigger => {
     trigger.addEventListener('click', () => {
       closeModal(vaultModal);
       closeModal(cartModal);
+      closeModal(bookingModal);
+      closeModal(profileModal);
     });
   });
 
-  [vaultModal, cartModal].forEach(m => {
+  [vaultModal, cartModal, bookingModal, profileModal].forEach(m => {
     m?.addEventListener('click', (e) => {
       if (e.target === m) closeModal(m);
     });
@@ -492,19 +631,87 @@ document.addEventListener('DOMContentLoaded', () => {
   calcKaratSelector?.addEventListener('change', updateValuationCalculator);
   calcMakingSlider?.addEventListener('input', updateValuationCalculator);
 
-  // Instant Buy Button from Calculator
+  // Allocate Button from Calculator -> Opens Purchasing Details & Book Now Modal
   document.getElementById('calcInstantBuyBtn')?.addEventListener('click', () => {
     const weightGrams = parseFloat(calcWeightSlider.value) || 10;
-    vault.grams += weightGrams;
+    const selectedKarat = calcKaratSelector ? calcKaratSelector.value : '24K';
+    const liveRateWithGST = liveRates[selectedKarat]?.buyINR || liveRates['24K'].buyINR;
+    const totalAmount = weightGrams * liveRateWithGST;
+    const metalValue = totalAmount / 1.03;
+    const gstAmount = totalAmount - metalValue;
+
+    currentPendingOrder = {
+      grams: weightGrams,
+      karat: selectedKarat,
+      liveRate: liveRateWithGST,
+      total: totalAmount,
+      metalValue: metalValue,
+      gst: gstAmount
+    };
+
+    // Populate Purchasing Details in Modal
+    const titleElem = document.getElementById('bookModalAssetTitle');
+    const rateElem = document.getElementById('bookModalLiveRate');
+    const weightElem = document.getElementById('bookModalWeight');
+    const metalElem = document.getElementById('bookModalMetalValue');
+    const gstElem = document.getElementById('bookModalGST');
+    const totalElem = document.getElementById('bookModalTotalPayable');
+    const allocGramsElem = document.getElementById('bookModalAllocatedGrams');
+    const btnAmountElem = document.getElementById('bookNowBtnAmount');
+
+    const rateRowElem = document.getElementById('bookModalLiveRateRow');
+    if (rateRowElem) rateRowElem.textContent = `${formatMoney(liveRateWithGST, true)} / g`;
+    if (titleElem) titleElem.textContent = `${weightGrams.toFixed(1)}g Pure ${selectedKarat} Swiss Bullion`;
+    if (rateElem) rateElem.textContent = `${formatMoney(liveRateWithGST, true)}/g (incl. GST)`;
+    if (weightElem) weightElem.textContent = `${weightGrams.toFixed(3)} grams`;
+    if (metalElem) metalElem.textContent = formatMoney(metalValue);
+    if (gstElem) gstElem.textContent = formatMoney(gstAmount);
+    if (totalElem) totalElem.textContent = formatMoney(totalAmount);
+    if (allocGramsElem) allocGramsElem.textContent = `${weightGrams.toFixed(3)}g`;
+    if (btnAmountElem) btnAmountElem.textContent = formatMoney(totalAmount);
+
+    // Show booking form and hide success screen
+    if (bookingFormView) bookingFormView.style.display = 'block';
+    if (bookingSuccessView) bookingSuccessView.style.display = 'none';
+
+    openModal(bookingModal);
+  });
+
+  // Book Now Button Handler
+  document.getElementById('bookNowConfirmBtn')?.addEventListener('click', () => {
+    if (!currentPendingOrder) return;
+
+    const { grams, karat, total } = currentPendingOrder;
+    vault.grams += grams;
     vault.history.unshift({
       id: Date.now(),
       type: 'buy',
-      desc: `Allocated ${weightGrams}g 24K Pure Bullion to Vault`,
-      grams: weightGrams,
+      desc: `Booked ${grams}g ${karat} Pure Swiss Bullion`,
+      grams: grams,
       date: 'Today'
     });
     updateVaultUI();
-    showToast(`Instant Allocation: ${weightGrams}g 24K Swiss Gold added to your Brink's vault!`);
+
+    const certSerial = '#JV-CH-' + Math.floor(10000 + Math.random() * 90000);
+    const certElem = document.getElementById('successCertificateId');
+    const successGramsElem = document.getElementById('successGramsText');
+    const successAmtElem = document.getElementById('successAmountPaid');
+
+    if (certElem) certElem.textContent = certSerial;
+    if (successGramsElem) successGramsElem.textContent = `${grams.toFixed(3)}g of ${karat} Swiss Bullion`;
+    if (successAmtElem) successAmtElem.textContent = formatMoney(total);
+
+    if (bookingFormView) bookingFormView.style.display = 'none';
+    if (bookingSuccessView) bookingSuccessView.style.display = 'block';
+
+    showToast(`Order Confirmed! ${grams}g 24K Swiss Bullion booked & allocated.`);
+  });
+
+  // View In Vault Button from Confirmation Screen
+  document.getElementById('viewInVaultBtn')?.addEventListener('click', () => {
+    closeModal(bookingModal);
+    updateVaultUI();
+    openModal(vaultModal);
   });
 
   // Tab Switcher in Console
@@ -530,8 +737,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('checkoutGoldBtn')?.addEventListener('click', () => {
     const totalINR = cart.reduce((sum, item) => {
-      const karatRateINR = liveRates[item.purity]?.buyINR || liveRates['24K'].buyINR;
-      const metalINR = item.weightGrams * karatRateINR;
+      const karatRateWithGST = liveRates[item.purity]?.buyINR || liveRates['24K'].buyINR;
+      const baseKaratRate = karatRateWithGST / 1.03; // Pre-GST base metal
+      const metalINR = item.weightGrams * baseKaratRate;
       const makingINR = metalINR * (item.makingChargePercent / 100);
       const diamondINR = (item.diamondCarat || 0) * 95000;
       return sum + ((metalINR + makingINR + diamondINR) * 1.03 * item.quantity);
@@ -560,15 +768,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Manual Refresh Button Listener
   refreshRatesBtn?.addEventListener('click', () => {
-    fetchLiveDollarAndInrRates();
+    fetchLiveDollarAndInrRates(true);
   });
 
-  // Initialize with exact formula calculation
+  // Initialize with formula calculation
   computeFormulaValues(DATA.formulaState.goldSpotUSD, DATA.formulaState.usdInrRate);
 
-  // Fetch live rates on launch
+  // Fetch live rates immediately on launch
   fetchLiveDollarAndInrRates();
 
-  // Auto-refresh every 60 seconds
-  setInterval(fetchLiveDollarAndInrRates, 60000);
+  // Dynamic real-time auto-refresh from wholesale bullion feed every 10 seconds
+  setInterval(fetchLiveDollarAndInrRates, 10000);
 });

@@ -1,65 +1,53 @@
-# 💎 JewelValue — Liquid Gold Investment & Fine Jewellery
+# JewelValue — Live Bullion Investment & Haute Joaillerie
 
-An ultra-modern, luxury gold investment and fine jewellery platform inspired by **Apple Water UI / Liquid Glass Design**, operating exclusively in **Indian Rupees (INR - ₹)**.
-
----
-
-## 🌟 Features
-
-- **Live Gold Rates (24K, 22K, 18K)**:
-  - Powered by the real-time Indian Bullion Import Parity formula:
-    $$\text{Final Landed Rate (10g)} = \left[ \left( \frac{\text{Live Spot } (\$/\text{oz})}{31.1035} \times \text{USD/INR Rate} \right) \times 10 \right] \times (1 + 0.165)$$
-  - Real-time updates with live streaming indicators.
-- **Dynamic Precision Valuation Calculator**:
-  - Interactive fluid sliders for gold weight (grams) and artisan making charges.
-  - Transparent breakdown of pure metal value, crafting fee, GST (3%), and equivalent vault gold grams.
-- **Swarna SIP Wealth Builder**:
-  - Auto-compounding wealth accumulation starting from ₹1,000/month with +3% bonus grams.
-- **Swarna Varsha 11 + 1 Scheme**:
-  - Pay 11 monthly installments, JewelValue contributes the 12th month for free + 0% making charges.
-- **Curated Haute Joaillerie & Ingot Showcase**:
-  - High-resolution luxury bullion bars, coins, bridal chokers, kada bangles, and solitaire diamond rings.
-  - Dual checkout options: Pay via UPI/Card or **"Pay with Vault Gold"**.
-- **Personal Brink's Gold Vault**:
-  - Institutional allocated storage tracking physical grams, market valuation, and audit ledger.
+An institutional luxury gold investment, live bullion exchange, and fine jewellery platform operating in **Indian Rupees (INR - ₹)**, built as a fast static web application ready for GitHub Pages and local Node.js serving.
 
 ---
 
-## 📁 File Structure
+## Key Features & Pages
 
-```
+- **Home (`index.html`)**: Luxury hero with live market snapshot, 24K/22K/18K & Silver 999/98.2 bill rates, dynamic without-bill retail cash rates, interactive Direct Bullion Purchase & Valuation Studio, portfolio overview, featured jewellery with Bag integration, and quick callback desk.
+- **Live Exchange (`liverates.html`)**: Real-time ticker tape, XAU/USD, XAG/USD, USD/INR, Gold/Silver ratio cards, interactive intraday SVG price chart, official bill & without-bill tables, and instant live-rate booking.
+- **Portfolio Terminal (`portfolio.html`)**: Share-market style bullion wealth terminal with live P&L, asset allocation bar, Buy/Sell simulator (Grams or INR), Brink's armored doorstep delivery requests, CSV export, and printable Contract Notes.
+- **Fine Jewellery (`jewellery.html` & `jewellery-detail.html`)**: 6 curated collections (36 masterpieces) with category filtering, search & sorting, live weight-calibrated pricing, specification breakdowns, Jewellery Bag checkout (UPI/RTGS or Pay with Vault Gold), and WhatsApp concierge booking.
+- **Investor Profile & Swarna SIP (`profile.html`)**: Editable KYC identity, Settlement Wallet (deposit/withdraw), Swarna SIP Wealth Builder (+3% bonus grams + instant SIP execution), Bank/UPI settings, saved armored delivery addresses, live price alerts, and order/delivery tracking.
+- **Contact & Trade Desk (`contact.html`)**: Direct bullion desk channels, ticketed trade enquiry form, market hours, and FAQ accordion.
+
+---
+
+## Project Structure
+
+```text
 jewelvalue/
-│
-├── index.html           # Main HTML5 layout with Apple Water UI
+├── index.html               # Home overview, live rates & valuation studio
+├── liverates.html           # Live exchange rates & intraday SVG chart
+├── portfolio.html           # Share-market style portfolio & trade ledger
+├── jewellery.html           # 6 luxury jewellery & bullion collections
+├── jewellery-detail.html    # 36 sub-collection items with live specs & bag
+├── profile.html             # Investor profile, Swarna SIP, wallet & alerts
+├── contact.html             # Trade desk, inquiry form & FAQs
 ├── css/
-│   └── style.css        # Liquid Glass design system, frosted blur & fluid sliders
+│   └── jv-shared.css        # Unified header, footer, bag drawer & animations
 ├── js/
-│   ├── data.js          # Product catalog, rates, and initial vault state
-│   └── app.js           # Live formula engine, API fetching, calculator, and modals
-└── assets/              # Icons and images
+│   └── jv-core.js           # Unified state, live rates engine & UI chrome
+└── server.js                # Optional local Node.js dev server & API proxy
 ```
 
 ---
 
-## 🚀 How to Run Locally
-
-Simply open `index.html` in any web browser, or serve it using Python or Node.js:
+## Run Locally
 
 ```bash
-# Using Node.js
-npx serve .
-
-# Or using Python
-python -m http.server 3000
+# Using Node.js proxy server
+node server.js
+# Visit http://localhost:3000
 ```
+
+Or open `index.html` directly / serve statically with any HTTP server.
 
 ---
 
-## 🌐 GitHub Pages Deployment
+## Live GitHub Pages Site
 
-To view this site live on GitHub Pages:
-1. Go to **Settings** > **Pages** in this GitHub repository.
-2. Under **Branch**, select `main` and folder `/ (root)`.
-3. Click **Save**.
-4. Your website will be live at:
-   `https://har025.github.io/jewelvalue/`
+- Repository: `https://github.com/HAR025/jewelvalue`
+- Live Website: `https://har025.github.io/jewelvalue/`

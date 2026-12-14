@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Bullion Rates — Real-Time Gold, Silver & USD/INR Exchange | JewelValue</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cinzel:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/jv-shared.css">
+
+  <style>
+    /* Live Ticker Bar */
+    .ticker-bar {
+      background: #0F172A;
+      color: #F8FAFC;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 10px 0;
+      overflow-x: auto;
+      border-bottom: 1px solid #334155;
+      scrollbar-width: none;
+    }
+    .ticker-bar::-webkit-scrollbar { display: none; }
+
+    .ticker-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      white-space: nowrap;
+    }
+
+    .ticker-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ticker-label {
+      color: #94A3B8;
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.05em;
+    }
+
+    .ticker-val {
+      font-family: ui-monospace, monospace;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 28px 24px 60px;
+      width: 100%;
+    }
+
+    .card {
+      background: #FFFFFF;
+      border: 1px solid var(--surface-border);
+      border-radius: 14px;
+      padding: 26px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .section-subtitle {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .market-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .market-card {
+      background: #FFFFFF;
+      border: 1px solid var(--surface-border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+    }
+
+    .market-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .market-card-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .market-price {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text-main);
+      font-family: ui-monospace, monospace;
+      margin-bottom: 4px;
+      display: inline-block;
+      padding: 2px 6px;
+    }
+
+    .market-card-footer {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--surface-border);
+      padding-top: 10px;
+      margin-top: 8px;
+    }
+
+    .badge-green {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 9999px;
+      background: var(--emerald-bg);
+      color: var(--emerald);
+      font-weight: 700;
+      font-size: 11px;
+    }
+
+    .chart-card {
+      background: #FFFFFF;
+      border: 1px solid var(--surface-border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .chart-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chart-tab {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--surface-border);
+      background: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-muted);
+      font-family: inherit;
+    }
+
+    .chart-tab.active {
+      background: #0F172A;
+      color: #FFFFFF;
+      border-color: #0F172A;
+    }
+
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .rates-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      text-align: left;
+    }
+
+    .rates-table th {
+      background: #F8FAFC;
+      padding: 12px 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--surface-border);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+
+    .rates-table td {
+      padding: 15px 14px;
+      border-bottom: 1px solid var(--surface-border);
+      vertical-align: middle;
+    }
+
+    .rate-large {
+      font-size: 19px;
+      font-weight: 800;
+      font-family: ui-monospace, monospace;
+      display: inline-block;
+      padding: 2px 6px;
+    }
+
+    .btn-action {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--gold-dark);
+      background: var(--gold-dark);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn-action:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    .diff-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    @media (max-width: 960px) {
+      .market-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 560px) {
+      .market-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="jv-header-mount"></div>
+
+  <!-- Live Dynamic Ticker Bar -->
+  <div class="ticker-bar">
+    <div class="ticker-inner">
+      <div class="ticker-item">
+        <span class="jv-pulse-dot"></span>
+        <span style="color: #34D399; font-weight: 700;">LIVE BULLION FEED:</span>
+        <span id="tickerSyncTime" style="color: #94A3B8;">Streaming...</span>
+      </div>
+      <div class="ticker-item">
+        <span class="ticker-label">Gold Spot:</span>
+        <span id="tickerGoldSpot" class="ticker-val">$4,165.48/oz</span>
+      </div>
+      <div class="ticker-item">
+        <span class="ticker-label">Silver Spot:</span>
+        <span id="tickerSilverSpot" class="ticker-val">$57.00/oz</span>
+      </div>
+      <div class="ticker-item">
+        <span class="ticker-label">USD / INR:</span>
+        <span id="tickerUsdInr" class="ticker-val">₹94.969</span>
+      </div>
+      <div class="ticker-item">
+        <span class="ticker-label">24K Bill Rate:</span>
+        <span id="tickerGold24k" class="ticker-val" style="color: #FCD34D;">₹1,51,200/10g</span>
+      </div>
+      <div class="ticker-item">
+        <span class="ticker-label">Gold/Silver Ratio:</span>
+        <span id="tickerRatio" class="ticker-val">73.08</span>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+
+    <!-- 4 HIGHLIGHT MARKET METRIC CARDS -->
+    <div class="market-grid" data-reveal>
+      <div class="market-card jv-card-lift">
+        <div class="market-card-header">
+          <span class="market-card-title">Gold Spot (USD)</span>
+          <span class="badge-gold">XAU / USD</span>
+        </div>
+        <div id="liveGoldSpotUSD" class="market-price">$4,165.48</div>
+        <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 6px;">
+          Per Troy Ounce • <strong id="liveGoldPerGramUSD" style="color: var(--text-main); font-family: ui-monospace, monospace;">$133.92/g</strong>
+        </div>
+        <div class="market-card-footer">
+          <span>High: <strong id="liveGoldSpotHigh" style="color: var(--emerald);">$4,172.70</strong></span>
+          <span>Low: <strong id="liveGoldSpotLow" style="color: var(--rose);">$4,155.96</strong></span>
+        </div>
+      </div>
+
+      <div class="market-card jv-card-lift">
+        <div class="market-card-header">
+          <span class="market-card-title">Silver Spot (USD)</span>
+          <span class="badge-green">XAG / USD</span>
+        </div>
+        <div id="liveSilverSpotUSD" class="market-price">$57.00</div>
+        <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 6px;">
+          Per Troy Ounce • <strong id="liveSilverPerGramUSD" style="color: var(--text-main); font-family: ui-monospace, monospace;">$1.83/g</strong>
+        </div>
+        <div class="market-card-footer">
+          <span>High: <strong id="liveSilverSpotHigh" style="color: var(--emerald);">$57.97</strong></span>
+          <span>Low: <strong id="liveSilverSpotLow" style="color: var(--rose);">$56.87</strong></span>
+        </div>
+      </div>
+
+      <div class="market-card jv-card-lift">
+        <div class="market-card-header">
+          <span class="market-card-title">USD / INR Exchange</span>
+          <span class="badge-green">FOREX</span>
+        </div>
+        <div id="liveUsdInr" class="market-price">₹94.969</div>
+        <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 6px;">
+          Interbank Bullion Settlement Rate
+        </div>
+        <div class="market-card-footer">
+          <span>High: <strong id="liveUsdInrHigh" style="color: var(--emerald);">95.065</strong></span>
+          <span>Low: <strong id="liveUsdInrLow" style="color: var(--rose);">94.660</strong></span>
+        </div>
+      </div>
+
+      <div class="market-card jv-card-lift">
+        <div class="market-card-header">
+          <span class="market-card-title">Gold / Silver Ratio</span>
+          <span style="font-size: 11px; color: var(--blue); font-weight: 700; background: var(--blue-bg); padding: 3px 8px; border-radius: 9999px;">SPREAD</span>
+        </div>
+        <div id="liveRatio" class="market-price">73.08</div>
+        <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 6px;">
+          1 oz Gold = <strong id="liveRatioOunces">73.08 oz</strong> Silver
+        </div>
+        <div class="market-card-footer">
+          <span>Silver 999 (1kg):</span>
+          <strong id="liveSilverLanded1kg" style="color: var(--text-main);">₹2,06,650</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- INTERACTIVE LIVE MARKET CHART -->
+    <section class="chart-card" data-reveal>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+        <div>
+          <h2 class="section-title" style="margin-bottom:2px;">Intraday Live Bullion Price Stream</h2>
+          <div style="font-size:12.5px;color:var(--text-muted);" id="chartSubLabel">Real-time 24K Gold RTGS Bill Rate (per 10g) • Updating every 2s</div>
+        </div>
+        <div class="chart-tabs">
+          <button type="button" class="chart-tab active" onclick="setChartMetric('gold24k10g', this)">24K Gold (10g)</button>
+          <button type="button" class="chart-tab" onclick="setChartMetric('silver999_1kg', this)">999 Silver (1kg)</button>
+          <button type="button" class="chart-tab" onclick="setChartMetric('goldSpotUSD', this)">XAU/USD Spot</button>
+          <button type="button" class="chart-tab" onclick="setChartMetric('usdInr', this)">USD/INR</button>
+        </div>
+      </div>
+      <div style="background:#F8FAFC;border:1px solid var(--surface-border);border-radius:10px;padding:12px 14px;">
+        <svg id="liveRateChartSvg" style="width:100%;height:210px;display:block;"></svg>
+        <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-muted);margin-top:6px;">
+          <span>Session Low: <strong id="chartMinVal">—</strong></span>
+          <span>Latest Tick: <strong id="chartLastVal" style="color:var(--gold-dark);">—</strong></span>
+          <span>Session High: <strong id="chartMaxVal">—</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 ALL-TIME MAIN BILL RATES -->
+    <section class="card" data-reveal>
+      <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
+        <div>
+          <div style="display: inline-block; padding: 4px 10px; background: #FEF3C7; border: 1px solid #FCD34D; border-radius: 9999px; font-size: 11px; font-weight: 800; color: #92400E; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px;">
+            ★ 3 Main Official Rates (All-Time Bill Benchmark)
+          </div>
+          <h2 class="section-title">Official Landed Bullion Bill Rates</h2>
+          <div class="section-subtitle">Wholesale Real-Time Stream • All Rates Already Include 3% GST</div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span style="font-size: 12px; color: var(--emerald); font-weight: 700; display: flex; align-items: center; gap: 6px;">
+            <span class="jv-pulse-dot"></span>
+            Live Stream Active
+          </span>
+          <button type="button" onclick="JV.refreshRates(true)" style="padding: 7px 14px; border: 1px solid var(--surface-border); border-radius: 8px; background: #FFF; font-size: 12px; font-weight: 700; cursor: pointer;">
+            ↻ Refresh
+          </button>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="rates-table">
+          <thead>
+            <tr>
+              <th>Commodity / Benchmark</th>
+              <th>Purity</th>
+              <th>Wholesale Base</th>
+              <th>Official Bill Rate (10g / kg)</th>
+              <th>Bill Rate / 1g</th>
+              <th>Standard</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div style="font-weight: 800; font-size: 15px;">GOLD 24K (999 Imp RTGS)</div>
+                <div style="font-size: 12px; color: var(--text-muted);">Main Bill Gold 24K • Institutional RTGS</div>
+              </td>
+              <td><span class="badge-gold">99.9% Pure</span></td>
+              <td><span id="tableRaw24k" style="font-family: ui-monospace, monospace; font-weight: 600;">₹1,50,700</span></td>
+              <td><span id="tableBill10g24k" class="rate-large" style="color: var(--gold-dark);">₹1,51,200</span></td>
+              <td><strong id="tablePerGram24k" style="font-family: ui-monospace, monospace; font-size: 15px;">₹15,120.00 / g</strong></td>
+              <td><span class="badge-green">GST Included</span></td>
+              <td><button type="button" class="btn-action jv-btn-sheen" onclick="openOrderModal('GOLD_24K', '24K Pure Gold RTGS', 10, 'billGold')">Book Gold</button></td>
+            </tr>
+
+            <tr>
+              <td>
+                <div style="font-weight: 800; font-size: 15px;">SILVER 98.2 CHORSA RTGS</div>
+                <div style="font-size: 12px; color: var(--text-muted);">Main Bill Silver Chorsa (1 Kilogram)</div>
+              </td>
+              <td><span class="badge-green">98.2% Pure</span></td>
+              <td><span id="tableRawSilver982Chorsa" style="font-family: ui-monospace, monospace; font-weight: 600;">₹2,02,439</span></td>
+              <td><span id="tableBillSilver982Chorsa" class="rate-large" style="color: var(--emerald);">₹2,02,939</span></td>
+              <td><strong id="tablePerGramSilver982Chorsa" style="font-family: ui-monospace, monospace; font-size: 15px;">₹202.94 / g</strong></td>
+              <td><span class="badge-green">Official Bill Rate</span></td>
+              <td><button type="button" class="btn-action" style="background:var(--emerald);border-color:var(--emerald);" onclick="openOrderModal('SILVER_999', 'SILVER 98.2 CHORSA RTGS', 500, 'billChorsa')">Book Silver</button></td>
+            </tr>
+
+            <tr>
+              <td>
+                <div style="font-weight: 800; font-size: 15px;">SILVER 999 SILI RTGS</div>
+                <div style="font-size: 12px; color: var(--text-muted);">Main Bill Silver Sili (1 Kilogram)</div>
+              </td>
+              <td><span class="badge-green">99.9% Pure</span></td>
+              <td><span id="tableRawSilver999Sili" style="font-family: ui-monospace, monospace; font-weight: 600;">₹2,06,150</span></td>
+              <td><span id="tableBillSilver999Sili" class="rate-large" style="color: var(--emerald);">₹2,06,650</span></td>
+              <td><strong id="tablePerGramSilver999Sili" style="font-family: ui-monospace, monospace; font-size: 15px;">₹206.65 / g</strong></td>
+              <td><span class="badge-green">Official Bill Rate</span></td>
+              <td><button type="button" class="btn-action" style="background:var(--emerald);border-color:var(--emerald);" onclick="openOrderModal('SILVER_999', 'SILVER 999 SILI RTGS', 500, 'billSili')">Book Silver</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- DYNAMIC WITHOUT-BILL SECTION -->
+    <section class="card" data-reveal>
+      <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
+        <div>
+          <span style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 9999px; font-size: 11px; font-weight: 800; text-transform: uppercase; background: #ECFDF5; color: #059669; border: 1px solid #A7F3D0; margin-bottom: 8px;">
+            <span class="jv-pulse-dot"></span>
+            Live Without-Bill Market: OPEN
+          </span>
+          <h2 class="section-title">Dynamic Without-Bill Rates (Retail Cash Benchmark)</h2>
+          <div class="section-subtitle">Physical spot cash delivery rates synchronized dynamically</div>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="rates-table">
+          <thead>
+            <tr>
+              <th>Commodity / Variety</th>
+              <th>Purity</th>
+              <th>Stream Base</th>
+              <th>Dynamic Rate (10g / kg)</th>
+              <th>Rate / 1g</th>
+              <th>Delivery Type</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="background: #FFFDF7;">
+              <td>
+                <div style="font-weight: 800; font-size: 15px;">GOLD 24K (Without Bill Retail)</div>
+                <div style="font-size: 12px; color: #B45309; font-weight: 600;">999 Imp Retail Benchmark</div>
+              </td>
+              <td><span class="badge-gold">99.9% Pure</span></td>
+              <td><span id="tableRawWithoutBill24k" style="font-family: ui-monospace, monospace; font-weight: 600;">₹1,49,350</span></td>
+              <td><span id="tableBill10gWithoutBill24k" class="rate-large" style="color: #92400E;">₹1,49,650</span></td>
+              <td><strong id="tablePerGramWithoutBill24k" style="font-family: ui-monospace, monospace; font-size: 15px; color: #92400E;">₹14,965.00 / g</strong></td>
+              <td><span class="badge-gold">Without-Bill Cash</span></td>
+              <td><button type="button" class="btn-action" style="background:#92400E;border-color:#92400E;" onclick="openOrderModal('GOLD_24K', '24K Gold (Without Bill Retail)', 10, 'cashGold')">Book Gold</button></td>
+            </tr>
+
+            <tr>
+              <td>
+                <div style="font-weight: 800; font-size: 15px;">SILVER 98.2 CHORSA (Without Bill)</div>
+                <div style="font-size: 12px; color: var(--text-muted);">98.2 Chorsa Spot Cash (1kg)</div>
+              </td>
+              <td><span class="badge-green">98.2% Pure</span></td>
+              <td><span id="tableRawWithoutBillSilverChorsa" style="font-family: ui-monospace, monospace; font-weight: 600;">₹1,96,543</span></td>
+              <td><span id="tableWithoutBillSilverChorsa1kg" class="rate-large">₹1,97,043</span></td>
+              <td><strong id="tableWithoutBillSilverChorsa1g" style="font-family: ui-monospace, monospace; font-size: 15px;">₹197.04 / g</strong></td>
+              <td><span class="badge-green">Without-Bill Cash</span></td>
+              <td><button type="button" class="btn-action" style="background:#334155;border-color:#334155;" onclick="openOrderModal('SILVER_999', 'SILVER 98.2 CHORSA (Cash)', 500, 'cashChorsa')">Book Silver</button></td>
+            </tr>
+
+            <tr>
+              <td>
+                <div style="font-weight: 800; font-size: 15px;">SILVER 999 SILI (Without Bill)</div>
+                <div style="font-size: 12px; color: var(--text-muted);">999 Sili Spot Cash (1kg)</div>
+              </td>
+              <td><span class="badge-green">99.9% Pure</span></td>
+              <td><span id="tableRawWithoutBillSilverSili" style="font-family: ui-monospace, monospace; font-weight: 600;">₹2,00,146</span></td>
+              <td><span id="tableWithoutBillSilverSili1kg" class="rate-large">₹2,00,646</span></td>
+              <td><strong id="tableWithoutBillSilverSili1g" style="font-family: ui-monospace, monospace; font-size: 15px;">₹200.65 / g</strong></td>
+              <td><span class="badge-green">Without-Bill Cash</span></td>
+              <td><button type="button" class="btn-action" style="background:#334155;border-color:#334155;" onclick="openOrderModal('SILVER_999', 'SILVER 999 SILI (Cash)', 500, 'cashSili')">Book Silver</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- WITH-BILL VS WITHOUT-BILL DIFFERENTIAL -->
+    <div class="diff-grid" data-reveal>
+      <div class="card" style="margin-bottom: 0;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <h3 style="font-size: 16px; font-weight: 800;">Official With-Bill Rate (RTGS)</h3>
+          <span class="badge-green">Verified Billed</span>
+        </div>
+        <div style="font-size: 32px; font-weight: 800; color: var(--emerald); font-family: ui-monospace, monospace;" id="diffWithBillRate">₹1,50,700</div>
+        <div style="font-size: 13px; color: var(--text-muted); margin: 6px 0 12px;">
+          Official Billed Rate: <strong id="diffWithBillTotal" style="color: var(--text-main);">₹1,51,200 / 10g</strong>
+        </div>
+        <div style="font-size: 12.5px; color: var(--text-muted); line-height: 1.6; border-top: 1px solid var(--surface-border); padding-top: 10px;">
+          ✓ Official institutional tax invoice issued.<br>
+          ✓ Eligible for corporate input tax credit (GST).<br>
+          ✓ Insured Brink's vault allocation certificate included.
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom: 0;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <h3 style="font-size: 16px; font-weight: 800;">Without-Bill Rate (Retail Delivery)</h3>
+          <span class="badge-gold">Spot Cash</span>
+        </div>
+        <div style="font-size: 32px; font-weight: 800; color: #92400E; font-family: ui-monospace, monospace;" id="diffWithoutBillRate">₹1,49,350</div>
+        <div style="font-size: 13px; color: var(--text-muted); margin: 6px 0 4px;">
+          Without-Bill Cash Rate: <strong id="diffWithoutBillTotal" style="color: #92400E; font-family: ui-monospace, monospace;">₹1,49,650 / 10g</strong>
+        </div>
+        <div style="font-size: 13px; color: var(--text-muted); margin: 0 0 12px;">
+          Net Market Differential: <strong id="diffSpread" style="color: var(--gold-dark); font-family: ui-monospace, monospace;">+₹1,550 / 10g</strong>
+        </div>
+        <div style="font-size: 12.5px; color: var(--text-muted); line-height: 1.6; border-top: 1px solid var(--surface-border); padding-top: 10px;">
+          • Wholesale spot cash retail benchmark rate.<br>
+          • Direct physical delivery cash benchmark.<br>
+          • Landed per gram equivalent: <strong id="diffWithoutBillPerGram">₹14,965.00 / g</strong>.
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- UNIFIED LIVE RATE BOOKING MODAL -->
+  <div id="orderBookingModal" class="jv-modal-overlay">
+    <div class="jv-modal-card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid var(--surface-border); padding-bottom: 10px;">
+        <h3 style="font-size: 18px; font-weight: 800;">Confirm Live Rate Booking</h3>
+        <button type="button" onclick="closeOrderModal()" style="background: none; border: none; font-size: 24px; cursor: pointer;">&times;</button>
+      </div>
+
+      <div style="margin-bottom:14px;">
+        <label style="display:block;font-size:12px;font-weight:700;text-transform:uppercase;margin-bottom:6px;">Quantity (Grams)</label>
+        <input type="number" id="orderQtyInput" value="10" min="1" step="0.5" oninput="recalcOrderModal()" style="width:100%;padding:10px 14px;border:1px solid var(--surface-border);border-radius:8px;font-size:15px;font-weight:700;">
+      </div>
+
+      <div style="background: #F8FAFC; border: 1px solid var(--surface-border); border-radius: 10px; padding: 16px; margin-bottom: 16px;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 13.5px;">
+          <span style="color:var(--text-muted);">Instrument:</span>
+          <strong id="orderKarat">24K Pure Gold RTGS</strong>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 13.5px;">
+          <span style="color:var(--text-muted);">Locked Live Rate:</span>
+          <strong id="orderBillRate">₹15,120.00 / g</strong>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 13.5px;">
+          <span style="color:var(--text-muted);">Making Charges:</span>
+          <span style="color: var(--emerald); font-weight: 700;">₹0 (Free • 0%)</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding-top: 10px; border-top: 1px solid var(--surface-border); font-size: 16px;">
+          <strong>Total Bill Amount:</strong>
+          <strong id="orderTotalAmount" style="color: var(--gold-dark); font-size: 20px; font-family: ui-monospace, monospace;">₹1,51,200</strong>
+        </div>
+      </div>
+
+      <button type="button" onclick="confirmLiveRateBooking()" class="btn-action jv-btn-sheen" style="width: 100%; padding: 13px; font-size: 14.5px;">
+        Confirm Rate & Allocate to Vault
+      </button>
+    </div>
+  </div>
+
+  <div id="jv-footer-mount"></div>
+
+  <script src="js/jv-core.js"></script>
+  <script>
+    JV.mountChrome('liverates');
+    JV.startLiveTicker();
+
+    let activeChartMetric = 'gold24k10g';
+    let pendingOrder = { storeId: 'GOLD_24K', label: '24K Pure Gold RTGS', rateType: 'billGold', weight: 10 };
+
+    function setChartMetric(metric, btn) {
+      activeChartMetric = metric;
+      document.querySelectorAll('.chart-tab').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderLiveChart();
+    }
+
+    function renderLiveChart() {
+      const svg = document.getElementById('liveRateChartSvg');
+      const hist = JV.rateHistory;
+      if (!svg || !hist.length) return;
+
+      const meta = {
+        gold24k10g: { color: '#B45309', label: 'Real-time 24K Gold RTGS Bill Rate (per 10g)', fmt: v => JV.formatINR(v) },
+        silver999_1kg: { color: '#059669', label: 'Real-time 999 Silver Sili Bill Rate (per 1kg)', fmt: v => JV.formatINR(v) },
+        goldSpotUSD: { color: '#2563EB', label: 'International Gold Spot Benchmark (XAU/USD per oz)', fmt: v => JV.formatUSD(v) },
+        usdInr: { color: '#7C3AED', label: 'Interbank USD / INR Settlement Rate', fmt: v => '₹' + Number(v).toFixed(3) }
+      }[activeChartMetric];
+
+      const points = hist.map(h => h[activeChartMetric]);
+      JV.renderLineChartSVG(svg, points, meta.color, 'jvLiveGrad');
+
+      document.getElementById('chartSubLabel').textContent = meta.label + ' • Updating every 2s';
+      document.getElementById('chartMinVal').textContent = meta.fmt(Math.min(...points));
+      document.getElementById('chartMaxVal').textContent = meta.fmt(Math.max(...points));
+      document.getElementById('chartLastVal').textContent = meta.fmt(points[points.length - 1]);
+    }
+
+    function updateLiveDashboard(data, prev) {
+      document.getElementById('tickerSyncTime').textContent = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' IST';
+
+      document.getElementById('tickerGoldSpot').textContent = JV.formatUSD(data.goldSpotUSD) + '/oz';
+      document.getElementById('tickerSilverSpot').textContent = JV.formatUSD(data.silverSpotUSD) + '/oz';
+      document.getElementById('tickerUsdInr').textContent = '₹' + data.usdInr.toFixed(3);
+      document.getElementById('tickerGold24k').textContent = JV.formatINR(data.withBillRateWithSpread10g) + '/10g';
+      document.getElementById('tickerRatio').textContent = data.goldSilverRatio.toFixed(2);
+
+      JV.flashUpdate(document.getElementById('liveGoldSpotUSD'), JV.formatUSD(data.goldSpotUSD), prev?.goldSpotUSD, data.goldSpotUSD);
+      document.getElementById('liveGoldPerGramUSD').textContent = JV.formatUSD(data.goldSpotUSD / 31.1035) + '/g';
+      document.getElementById('liveGoldSpotHigh').textContent = JV.formatUSD(data.goldSpotHigh);
+      document.getElementById('liveGoldSpotLow').textContent = JV.formatUSD(data.goldSpotLow);
+
+      JV.flashUpdate(document.getElementById('liveSilverSpotUSD'), JV.formatUSD(data.silverSpotUSD), prev?.silverSpotUSD, data.silverSpotUSD);
+      document.getElementById('liveSilverPerGramUSD').textContent = JV.formatUSD(data.silverSpotUSD / 31.1035) + '/g';
+      document.getElementById('liveSilverSpotHigh').textContent = JV.formatUSD(data.silverSpotHigh);
+      document.getElementById('liveSilverSpotLow').textContent = JV.formatUSD(data.silverSpotLow);
+
+      JV.flashUpdate(document.getElementById('liveUsdInr'), '₹' + data.usdInr.toFixed(3), prev?.usdInr, data.usdInr);
+      document.getElementById('liveUsdInrHigh').textContent = data.usdInrHigh.toFixed(3);
+      document.getElementById('liveUsdInrLow').textContent = data.usdInrLow.toFixed(3);
+
+      document.getElementById('liveRatio').textContent = data.goldSilverRatio.toFixed(2);
+      document.getElementById('liveRatioOunces').textContent = data.goldSilverRatio.toFixed(2) + ' oz';
+      document.getElementById('liveSilverLanded1kg').textContent = JV.formatINR(data.silver999SiliRate1kg);
+
+      document.getElementById('tableRaw24k').textContent = JV.formatINR(data.withBillRate10g);
+      JV.flashUpdate(document.getElementById('tableBill10g24k'), JV.formatINR(data.billGold24kRate10g), prev?.billGold24kRate10g, data.billGold24kRate10g);
+      document.getElementById('tablePerGram24k').textContent = JV.formatINR(data.rate24k1gWithGST, 2) + ' / g';
+
+      document.getElementById('tableRawSilver982Chorsa').textContent = JV.formatINR(data.silver982ChorsaRaw1kg);
+      JV.flashUpdate(document.getElementById('tableBillSilver982Chorsa'), JV.formatINR(data.billSilverChorsaRate1kg), prev?.billSilverChorsaRate1kg, data.billSilverChorsaRate1kg);
+      document.getElementById('tablePerGramSilver982Chorsa').textContent = JV.formatINR(data.silver982ChorsaRate1g, 2) + ' / g';
+
+      document.getElementById('tableRawSilver999Sili').textContent = JV.formatINR(data.silver999SiliRaw1kg);
+      JV.flashUpdate(document.getElementById('tableBillSilver999Sili'), JV.formatINR(data.billSilverSiliRate1kg), prev?.billSilverSiliRate1kg, data.billSilverSiliRate1kg);
+      document.getElementById('tablePerGramSilver999Sili').textContent = JV.formatINR(data.silver999SiliRate1g, 2) + ' / g';
+
+      document.getElementById('tableRawWithoutBill24k').textContent = JV.formatINR(data.withoutBillRate10g);
+      JV.flashUpdate(document.getElementById('tableBill10gWithoutBill24k'), JV.formatINR(data.withoutBillRateWithSpread10g), prev?.withoutBillRateWithSpread10g, data.withoutBillRateWithSpread10g);
+      document.getElementById('tablePerGramWithoutBill24k').textContent = JV.formatINR(data.rateWithoutBill1g, 2) + ' / g';
+
+      document.getElementById('tableRawWithoutBillSilverChorsa').textContent = JV.formatINR(data.withoutBillSilverChorsaRaw1kg);
+      JV.flashUpdate(document.getElementById('tableWithoutBillSilverChorsa1kg'), JV.formatINR(data.withoutBillSilverChorsaRate1kg), prev?.withoutBillSilverChorsaRate1kg, data.withoutBillSilverChorsaRate1kg);
+      document.getElementById('tableWithoutBillSilverChorsa1g').textContent = JV.formatINR(data.withoutBillSilverChorsaRate1g, 2) + ' / g';
+
+      document.getElementById('tableRawWithoutBillSilverSili').textContent = JV.formatINR(data.withoutBillSilverSiliRaw1kg);
+      JV.flashUpdate(document.getElementById('tableWithoutBillSilverSili1kg'), JV.formatINR(data.withoutBillSilverSiliRate1kg), prev?.withoutBillSilverSiliRate1kg, data.withoutBillSilverSiliRate1kg);
+      document.getElementById('tableWithoutBillSilverSili1g').textContent = JV.formatINR(data.withoutBillSilverSiliRate1g, 2) + ' / g';
+
+      document.getElementById('diffWithBillRate').textContent = JV.formatINR(data.withBillRate10g);
+      document.getElementById('diffWithBillTotal').textContent = JV.formatINR(data.withBillRateWithSpread10g) + ' / 10g';
+      document.getElementById('diffWithoutBillRate').textContent = JV.formatINR(data.withoutBillRate10g);
+      document.getElementById('diffWithoutBillTotal').textContent = JV.formatINR(data.withoutBillRateWithSpread10g) + ' / 10g';
+      document.getElementById('diffWithoutBillPerGram').textContent = JV.formatINR(data.rateWithoutBill1g, 2) + ' / g';
+      document.getElementById('diffSpread').textContent = '+' + JV.formatINR(data.billDifference10g) + ' / 10g';
+
+      renderLiveChart();
+      if (document.getElementById('orderBookingModal')?.classList.contains('open')) recalcOrderModal();
+    }
+
+    function getRateByType(rateType) {
+      const d = JV.rates;
+      switch (rateType) {
+        case 'billChorsa': return d.billSilverChorsaRate1g;
+        case 'billSili': return d.billSilverSiliRate1g;
+        case 'cashGold': return d.rateWithoutBill1g;
+        case 'cashChorsa': return d.withoutBillSilverChorsaRate1g;
+        case 'cashSili': return d.withoutBillSilverSiliRate1g;
+        default: return d.rate24k1gWithGST;
+      }
+    }
+
+    function openOrderModal(storeId, label, defaultGrams, rateType) {
+      pendingOrder = { storeId, label, rateType, weight: defaultGrams };
+      document.getElementById('orderQtyInput').value = defaultGrams;
+      document.getElementById('orderKarat').textContent = label;
+      recalcOrderModal();
+      document.getElementById('orderBookingModal').classList.add('open');
+    }
+
+    function recalcOrderModal() {
+      const qty = Math.max(0.5, parseFloat(document.getElementById('orderQtyInput').value) || 1);
+      const rate = getRateByType(pendingOrder.rateType);
+      pendingOrder.weight = qty;
+      document.getElementById('orderBillRate').textContent = JV.formatINR(rate, 2) + ' / g';
+      document.getElementById('orderTotalAmount').textContent = JV.formatINR(qty * rate);
+    }
+
+    function closeOrderModal() {
+      document.getElementById('orderBookingModal').classList.remove('open');
+    }
+
+    function confirmLiveRateBooking() {
+      const rate = getRateByType(pendingOrder.rateType);
+      const res = JV.buyBullion(pendingOrder.storeId, pendingOrder.weight, pendingOrder.label, rate, 'BUY');
+      closeOrderModal();
+      if (res.ok) {
+        JV.showToast(`Allocated ${pendingOrder.weight.toFixed(3)}g (${pendingOrder.label}) to your Vault!`, 'success');
+        JV.openContractNote(res.entry.orderId);
+      } else {
+        JV.showToast(res.error, 'error');
+      }
+    }
+
+    document.getElementById('orderBookingModal')?.addEventListener('click', (e) => {
+      if (e.target.id === 'orderBookingModal') closeOrderModal();
+    });
+
+    JV.onRatesUpdate(updateLiveDashboard);
+  </script>
+</body>
+</html>

@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sub-Collection Details — Haute Jewellery Catalog | JewelValue</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cinzel:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/jv-shared.css">
+
+  <style>
+    .breadcrumbs-bar {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--surface-border);
+      padding: 12px 24px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .breadcrumbs-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .breadcrumbs-inner a:hover { color: var(--gold-dark); }
+
+    .container {
+      max-width: 1240px;
+      margin: 28px auto 70px;
+      padding: 0 24px;
+      width: 100%;
+    }
+
+    .collection-header-card {
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+      color: #FFFFFF;
+      border-radius: 16px;
+      padding: 28px 30px;
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .col-title {
+      font-family: 'Cinzel', serif;
+      font-size: 30px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .col-tagline {
+      font-size: 14px;
+      color: #CBD5E1;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .col-meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .meta-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #F8FAFC;
+    }
+
+    .col-live-box {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 12px;
+      padding: 18px 20px;
+      text-align: right;
+    }
+
+    .col-live-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #FCD34D;
+    }
+
+    .col-live-val {
+      font-size: 26px;
+      font-weight: 800;
+      color: #FFFFFF;
+      font-family: ui-monospace, monospace;
+      margin-top: 4px;
+    }
+
+    .switcher-nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .switch-tab {
+      padding: 9px 15px;
+      border-radius: 9999px;
+      border: 1px solid var(--surface-border);
+      background: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .switch-tab:hover { border-color: #CBD5E1; color: var(--text-main); }
+    .switch-tab.active { background: var(--gold-dark); border-color: var(--gold-dark); color: #FFFFFF; }
+
+    .toolbar-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .search-input {
+      padding: 9px 14px;
+      border: 1px solid var(--surface-border);
+      border-radius: 8px;
+      font-size: 13.5px;
+      min-width: 240px;
+      font-family: inherit;
+      background: #FFFFFF;
+    }
+
+    .items-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 22px;
+    }
+
+    .product-card {
+      background: #FFFFFF;
+      border: 1px solid var(--surface-border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .product-img-box {
+      position: relative;
+      height: 215px;
+      overflow: hidden;
+      background: #0F172A;
+    }
+
+    .product-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s var(--ease-spring);
+    }
+
+    .product-card:hover .product-img { transform: scale(1.06); }
+
+    .product-purity-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #FBBF24;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .product-weight-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.94);
+      color: #0F172A;
+      font-size: 11.5px;
+      font-weight: 800;
+      font-family: ui-monospace, monospace;
+    }
+
+    .product-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .product-title {
+      font-family: 'Cinzel', serif;
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .product-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .pricing-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 12px 14px;
+      background: #F8FAFC;
+      border: 1px solid var(--surface-border);
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .price-sub {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .price-main {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--gold-dark);
+      font-family: ui-monospace, monospace;
+    }
+
+    .breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .product-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-detail {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .btn-specs {
+      background: #FFFFFF;
+      color: #334155;
+      border: 1px solid var(--surface-border);
+    }
+
+    .btn-specs:hover { background: #F1F5F9; }
+
+    .btn-bag {
+      background: var(--gold-dark);
+      color: #FFFFFF;
+      border: 1px solid var(--gold-dark);
+    }
+
+    .btn-bag:hover { background: #92400E; }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 13px;
+    }
+    .spec-table td { padding: 9px 10px; border-bottom: 1px solid var(--surface-border); }
+    .spec-table td:first-child { color: var(--text-muted); width: 46%; }
+    .spec-table td:last-child { font-weight: 700; text-align: right; }
+
+    .invoice-total-box {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    @media (max-width: 860px) {
+      .collection-header-card { grid-template-columns: 1fr; }
+      .col-live-box { text-align: left; }
+      .items-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="jv-header-mount"></div>
+
+  <div class="breadcrumbs-bar">
+    <div class="breadcrumbs-inner">
+      <a href="index.html">Home</a>
+      <span>/</span>
+      <a href="jewellery.html">Jewellery Collections</a>
+      <span>/</span>
+      <span id="breadcrumbCurrent" style="color: var(--text-main); font-weight: 700;">Sub-Collection Details</span>
+    </div>
+  </div>
+
+  <main class="container">
+
+    <div class="collection-header-card" data-reveal>
+      <div>
+        <h1 class="col-title" id="colTitle">The Royal Heritage Collection</h1>
+        <p class="col-tagline" id="colTagline"></p>
+        <div class="col-meta-badges">
+          <span class="meta-badge">✓ 100% BIS Hallmarked (6-Digit HUID)</span>
+          <span class="meta-badge" id="colMetalBadge">24K Pure Bullion Standard</span>
+          <span class="meta-badge" id="colCountBadge">6 Exclusive Designs</span>
+          <span class="meta-badge">🚚 Brink's Armored Delivery</span>
+        </div>
+      </div>
+
+      <div class="col-live-box">
+        <div class="col-live-title">Live Settlement Rate</div>
+        <div class="col-live-val" id="colLiveRateDisplay">₹15,120.00 / g</div>
+        <div style="font-size: 11px; color: #34D399; font-weight: 700; margin-top: 4px;">● Auto-synced with Live Stream</div>
+      </div>
+    </div>
+
+    <div class="switcher-nav" id="switcherNav">
+      <button type="button" class="switch-tab active" data-key="royal-heritage" onclick="loadSubCollection('royal-heritage')">🏛️ Royal Heritage (6)</button>
+      <button type="button" class="switch-tab" data-key="bridal-couture" onclick="loadSubCollection('bridal-couture')">👑 Bridal Couture (6)</button>
+      <button type="button" class="switch-tab" data-key="modern-minimalist" onclick="loadSubCollection('modern-minimalist')">✨ Modern Minimalist (6)</button>
+      <button type="button" class="switch-tab" data-key="mens-bullion" onclick="loadSubCollection('mens-bullion')">⚔️ Men's Bullion (6)</button>
+      <button type="button" class="switch-tab" data-key="pure-silver" onclick="loadSubCollection('pure-silver')">🥈 999 Pure Silver (6)</button>
+      <button type="button" class="switch-tab" data-key="swiss-minted" onclick="loadSubCollection('swiss-minted')">🇨🇭 Swiss Minted (6)</button>
+    </div>
+
+    <div class="toolbar-row">
+      <input type="search" id="itemSearchInput" class="search-input" placeholder="Search designs in this collection..." oninput="renderSubCollection()">
+      <select id="itemSortSelect" class="search-input" style="min-width:190px;" onchange="renderSubCollection()">
+        <option value="default">Sort: Curated Order</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="weight-desc">Weight: Heaviest First</option>
+      </select>
+    </div>
+
+    <div class="items-grid" id="itemsGrid"></div>
+
+  </main>
+
+  <!-- MODAL: Product Specifications & Actions -->
+  <div class="jv-modal-overlay" id="specsModal">
+    <div class="jv-modal-card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid var(--surface-border); padding-bottom: 10px;">
+        <h3 id="modalProductName" style="font-size: 18px; font-weight: 800;">Product Specifications</h3>
+        <button type="button" onclick="closeSpecsModal()" style="background: none; border: none; font-size: 24px; cursor: pointer;">&times;</button>
+      </div>
+
+      <table class="spec-table">
+        <tr><td>Metal Purity</td><td id="modalPurity">24K Pure Gold (99.9%)</td></tr>
+        <tr><td>Net Pure Weight</td><td id="modalNetWeight">32.500 g</td></tr>
+        <tr><td>Live Settlement Rate</td><td id="modalRate">₹15,120.00 / g</td></tr>
+        <tr><td>Pure Metal Value</td><td id="modalMetalValue">₹4,91,400</td></tr>
+        <tr><td>Making & Artisan Charges</td><td id="modalMaking" style="color: var(--emerald);">₹4,500</td></tr>
+        <tr><td>Hallmark & Custody</td><td>BIS HUID + Brink's Insured</td></tr>
+      </table>
+
+      <div class="invoice-total-box">
+        <div>
+          <div style="font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--gold-dark);">Total Bill Amount (incl. GST)</div>
+          <div style="font-size: 12px; color: var(--text-muted);">Live settlement pricing</div>
+        </div>
+        <div id="modalTotalAmount" style="font-size: 22px; font-weight: 800; color: var(--gold-dark); font-family: ui-monospace, monospace;">₹4,95,900</div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px;">
+        <button type="button" id="modalAddBagBtn" class="btn-detail btn-bag jv-btn-sheen">🛍️ Add to Bag</button>
+        <button type="button" id="modalWhatsAppBtn" class="btn-detail" style="background:#10B981;color:#FFF;border:none;">Book on WhatsApp ➔</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="jv-footer-mount"></div>
+
+  <script src="js/jv-core.js"></script>
+  <script>
+    JV.mountChrome('jewellery');
+    JV.startLiveTicker();
+
+    const COLLECTIONS = {
+      'royal-heritage': {
+        title: 'The Royal Heritage Collection',
+        tagline: 'Centuries-old Nakshi and Temple motifs brought to life in pure 24 Karat gold. Inspired by Rajputana and South Indian dynasties.',
+        metalBadge: '24K Pure Temple Bullion',
+        metalType: 'gold',
+        items: [
+          { id: 'rh-1', name: 'Maharani Sovereign Collar Necklace', desc: 'Opulent ceremonial collar featuring antique repoussé filigree and sovereign gold beaded borders.', weight: 32.5, making: 4500, metal: 'gold', img: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80' },
+          { id: 'rh-2', name: 'Temple Lakshmi Kasu Mala Haar', desc: 'Traditional Kasu necklace embossed with Goddess Lakshmi coins strung with sacred motifs.', weight: 45.0, making: 6200, metal: 'gold', img: 'https://images.unsplash.com/photo-1611591475819-79b8b73ff2f9?auto=format&fit=crop&w=600&q=80' },
+          { id: 'rh-3', name: 'Antique Filigree Peacock Jhumkas', desc: 'Cascading bell-shaped jhumkas embellished with dancing peacock crests and micro-pearl droplets.', weight: 14.8, making: 2800, metal: 'gold', img: 'https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=600&q=80' },
+          { id: 'rh-4', name: 'Royal Jadau Elephant Kada', desc: 'Solid pure gold statement cuff adorned with twin elephant head finials and fine filigree engraving.', weight: 28.2, making: 4200, metal: 'gold', img: 'https://images.unsplash.com/photo-1611591475819-79b8b73ff2f9?auto=format&fit=crop&w=600&q=80' },
+          { id: 'rh-5', name: 'Kundan Polki Statement Ring', desc: 'Elaborate lotus-inspired signet ring crafted from pure 24K gold with an openwork floral halo.', weight: 8.4, making: 1900, metal: 'gold', img: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=600&q=80' },
+          { id: 'rh-6', name: 'Floral Antique Armlet (Vanki)', desc: 'Classic V-shaped armlet with floral fretwork and embossed temple cresting for ceremonial grandeur.', weight: 22.0, making: 3500, metal: 'gold', img: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80' }
+        ]
+      },
+      'bridal-couture': {
+        title: 'The Grand Bridal Couture',
+        tagline: 'Magnificent bridal chokers, uncut Polki sets, and timeless heirloom ornaments designed for royal wedding celebrations.',
+        metalBadge: '24K Pure Bridal Bullion',
+        metalType: 'gold',
+        items: [
+          { id: 'bc-1', name: 'Guluband Regal Bridal Choker Set', desc: 'Architectural choker necklace with tiered gold latticework and matching sovereign chandelier earrings.', weight: 52.0, making: 7800, metal: 'gold', img: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80' },
+          { id: 'bc-2', name: 'Imperial Navratna Layered Haar', desc: 'Grand 3-step royal Haar featuring nine sacred gemstone settings encircled in pure 24K filigree.', weight: 68.4, making: 9500, metal: 'gold', img: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80' },
+          { id: 'bc-3', name: 'Grand Polki Chandbali Bridal Earrings', desc: 'Exquisite crescent moon chandbalis finished with layered jhumkis and delicate gold fringe tassels.', weight: 19.6, making: 3400, metal: 'gold', img: 'https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=600&q=80' },
+          { id: 'bc-4', name: 'Heritage Bridal Hathphool & Rings', desc: 'Intricate back-of-hand bridal ornament linking wrist kada to five adjustable filigree rings.', weight: 24.5, making: 3800, metal: 'gold', img: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=600&q=80' },
+          { id: 'bc-5', name: 'Solid Gold Mangalsutra (Auspicious Beads)', desc: 'Heirloom auspicious necklace strung with pure 24K gold globes and traditional black onyx beads.', weight: 16.2, making: 2500, metal: 'gold', img: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80' },
+          { id: 'bc-6', name: 'Ornate Bridal Mathapatti Headpiece', desc: 'Regal bridal forehead ornament with dual side bands and a suspended medallion maang tikka.', weight: 21.0, making: 3600, metal: 'gold', img: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80' }
+        ]
+      },
+      'modern-minimalist': {
+        title: 'Modern Minimalist & Daily Luxury',
+        tagline: 'Feather-light yet solid pure 24K gold geometric bands, stacking rings, and sleek paperclip chains for daily elegance.',
+        metalBadge: '24K Contemporary Gold',
+        metalType: 'gold',
+        items: [
+          { id: 'mm-1', name: 'Sleek Geometric Gold Band', desc: 'Facet-cut modern band with micro-brushed satin finish, comfortable for continuous daily wear.', weight: 4.2, making: 950, metal: 'gold', img: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=600&q=80' },
+          { id: 'mm-2', name: 'Delicate Paperclip Chain (18 Inch)', desc: 'Ultra-chic elongated cable link necklace crafted in high-polish pure gold with lobster clasp.', weight: 7.8, making: 1400, metal: 'gold', img: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80' },
+          { id: 'mm-3', name: 'Solid Gold Pure Bar Pendant', desc: 'Mirror-finished miniature gold bullion bar pendant suspended on a fine diamond-cut curb chain.', weight: 5.0, making: 1100, metal: 'gold', img: 'https://images.unsplash.com/photo-1611591475819-79b8b73ff2f9?auto=format&fit=crop&w=600&q=80' },
+          { id: 'mm-4', name: 'Minimalist Solitaire Huggie Hoops', desc: 'Understated huggie earrings with secure hinge click closure in warm lustrous yellow gold.', weight: 3.6, making: 850, metal: 'gold', img: 'https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=600&q=80' },
+          { id: 'mm-5', name: 'Stacking Gold Beaded Bracelet', desc: 'Flexible bead bracelet strung with solid 3mm gold spheres, ideal for stacking with timepieces.', weight: 6.4, making: 1200, metal: 'gold', img: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80' },
+          { id: 'mm-6', name: 'Dual Ribbon Twisted Signet Ring', desc: 'Fluid twisted silhouette band blending high polish and textured gold in an infinity curve.', weight: 4.8, making: 990, metal: 'gold', img: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=600&q=80' }
+        ]
+      },
+      'mens-bullion': {
+        title: "Imperial Men's Bullion Collection",
+        tagline: 'Substantial 50g solid Miami Cuban chains, handcrafted royal Rudraksha kadas, and lion-crest signet rings.',
+        metalBadge: '24K Heavy Solid Gold',
+        metalType: 'gold',
+        items: [
+          { id: 'mb-1', name: 'Heavy Miami Cuban Link Chain (50g)', desc: 'Substantial 8mm solid interlocking Cuban links with dual safety foldover clasp in 24K pure gold.', weight: 50.0, making: 5500, metal: 'gold', img: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80' },
+          { id: 'mb-2', name: 'Handcrafted Rudraksha 24K Gold Kada', desc: 'Solid pure gold cuff mounted with five-faced authentic Panchmukhi Rudraksha beads.', weight: 35.0, making: 4200, metal: 'gold', img: 'https://images.unsplash.com/photo-1611591475819-79b8b73ff2f9?auto=format&fit=crop&w=600&q=80' },
+          { id: 'mb-3', name: 'Imperial Lion Crest Signet Ring', desc: 'Heirloom heraldic signet ring carved with a roaring Asiatic Lion in high relief.', weight: 11.5, making: 1800, metal: 'gold', img: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=600&q=80' },
+          { id: 'mb-4', name: 'Sovereign Gold Coin Link Bracelet', desc: 'Sturdy anchor chain bracelet linking five George V sovereign bullion coin replicas.', weight: 25.0, making: 3200, metal: 'gold', img: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80' },
+          { id: 'mb-5', name: 'Solid Bullion Bar Pendant (10g)', desc: 'Heavy 10g serialized bullion ingot pendant suspended from a rugged box chain.', weight: 10.0, making: 1500, metal: 'gold', img: 'https://images.unsplash.com/photo-1611591475819-79b8b73ff2f9?auto=format&fit=crop&w=600&q=80' },
+          { id: 'mb-6', name: 'Textured Florentine Finish Band', desc: 'Wide 7mm comfort-fit men’s wedding band with cross-hatch Florentine engraving.', weight: 7.5, making: 1250, metal: 'gold', img: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=600&q=80' }
+        ]
+      },
+      'pure-silver': {
+        title: '999 Pure Silver Artistry',
+        tagline: 'Traditional Indian puja sets, royal peacock dinner sets, filigree payals, and hand-embossed temple kalash.',
+        metalBadge: '99.9% Fine Silver',
+        metalType: 'silver',
+        items: [
+          { id: 'ps-1', name: 'Royal Silver Peacock Dinner Set (6 Pcs)', desc: 'Complete ceremonial dining set including hand-chased Thali, 2 katoris, dessert bowl, tumbler & spoon.', weight: 650.0, making: 4200, metal: 'silver', img: 'https://images.unsplash.com/photo-1618401471353-b98aedd04e11?auto=format&fit=crop&w=600&q=80' },
+          { id: 'ps-2', name: 'Engraved Antique Silver Puja Thali', desc: 'Sacred worship plate engraved with Gayatri Mantra, floral borders and Om medallion.', weight: 350.0, making: 2500, metal: 'silver', img: 'https://images.unsplash.com/photo-1618401471353-b98aedd04e11?auto=format&fit=crop&w=600&q=80' },
+          { id: 'ps-3', name: 'Solid Silver Kalash with Nariyal', desc: 'Auspicious temple pot with embossed mango leaves and detachable holy coconut finial.', weight: 220.0, making: 1800, metal: 'silver', img: 'https://images.unsplash.com/photo-1618401471353-b98aedd04e11?auto=format&fit=crop&w=600&q=80' },
+          { id: 'ps-4', name: 'Filigree Chorsa Silver Payal (Pair)', desc: 'Graceful bridal anklets featuring rhythmic chime bells and intricately woven silver mesh.', weight: 125.0, making: 1200, metal: 'silver', img: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80' },
+          { id: 'ps-5', name: 'Embossed Silver Tumbler & Bowl Set', desc: 'Pair of royal drinking tumblers with matching shallow bowls crafted for traditional wellness.', weight: 180.0, making: 1400, metal: 'silver', img: 'https://images.unsplash.com/photo-1618401471353-b98aedd04e11?auto=format&fit=crop&w=600&q=80' },
+          { id: 'ps-6', name: 'Oxidized Silver Deity Idol (Ganesha & Lakshmi)', desc: 'Hand-sculpted divine figurines with micro antique oxidation on a solid silver plinth.', weight: 280.0, making: 2100, metal: 'silver', img: 'https://images.unsplash.com/photo-1618401471353-b98aedd04e11?auto=format&fit=crop&w=600&q=80' }
+        ]
+      },
+      'swiss-minted': {
+        title: 'Swiss Minted Bullion & Coins',
+        tagline: 'Valcambi Suisse, PAMP Fortuna, and MMTC-PAMP tamper-evident blister packaged investment gold and silver ingots.',
+        metalBadge: 'LBMA Certified Bullion',
+        metalType: 'gold',
+        items: [
+          { id: 'sm-1', name: 'Valcambi Suisse 10g 24K Cast Bar', desc: 'Individually serialized 999.9 pure gold investment bar with assay certificate.', weight: 10.0, making: 0, metal: 'gold', img: 'https://images.unsplash.com/photo-1611591475819-79b8b73ff2f9?auto=format&fit=crop&w=600&q=80' },
+          { id: 'sm-2', name: 'PAMP Suisse Lady Fortuna 50g Ingot', desc: 'World famous Roman Goddess of Fortune minted bullion bar with certificate of authenticity.', weight: 50.0, making: 1500, metal: 'gold', img: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80' },
+          { id: 'sm-3', name: 'MMTC-PAMP 20g 24K Sovereign Coin', desc: 'Government recognized 999.9 pure gold coin struck with mirror-finish proof dies.', weight: 20.0, making: 750, metal: 'gold', img: 'https://images.unsplash.com/photo-1611591475819-79b8b73ff2f9?auto=format&fit=crop&w=600&q=80' },
+          { id: 'sm-4', name: 'Argor-Heraeus 100g 999.0 Silver Bar', desc: 'Fine Swiss silver minted bar with security seal, assay stamped with unique serial number.', weight: 100.0, making: 350, metal: 'silver', img: 'https://images.unsplash.com/photo-1618401471353-b98aedd04e11?auto=format&fit=crop&w=600&q=80' },
+          { id: 'sm-5', name: '1 Tola (11.664g) 24K Heritage Gold Coin', desc: 'Historical Indian 1 Tola weight benchmark struck in 99.9% fine gold.', weight: 11.664, making: 500, metal: 'gold', img: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=600&q=80' },
+          { id: 'sm-6', name: 'Valcambi Suisse 1000g (1kg) Silver Ingot', desc: 'Full 1 Kilogram institutional cast bullion bar with stamped hallmark and refinery seal.', weight: 1000.0, making: 850, metal: 'silver', img: 'https://images.unsplash.com/photo-1618401471353-b98aedd04e11?auto=format&fit=crop&w=600&q=80' }
+        ]
+      }
+    };
+
+    let currentCollectionKey = 'royal-heritage';
+
+    function getInitialCollection() {
+      const col = new URLSearchParams(window.location.search).get('collection');
+      return (col && COLLECTIONS[col]) ? col : 'royal-heritage';
+    }
+
+    function loadSubCollection(key) {
+      if (!COLLECTIONS[key]) return;
+      currentCollectionKey = key;
+      try {
+        window.history.replaceState({ path: key }, '', window.location.pathname + '?collection=' + key);
+      } catch (e) {}
+
+      document.querySelectorAll('.switch-tab').forEach(tab => {
+        tab.classList.toggle('active', tab.dataset.key === key);
+      });
+      renderSubCollection();
+    }
+
+    function getItemPrice(item) {
+      const rate = item.metal === 'gold' ? JV.rates.billGold24kRate1g : JV.rates.billSilverSiliRate1g;
+      return (item.weight * rate) + item.making;
+    }
+
+    function renderSubCollection() {
+      const col = COLLECTIONS[currentCollectionKey];
+      if (!col) return;
+
+      document.getElementById('breadcrumbCurrent').textContent = col.title;
+      document.getElementById('colTitle').textContent = col.title;
+      document.getElementById('colTagline').textContent = col.tagline;
+      document.getElementById('colMetalBadge').textContent = col.metalBadge;
+      document.getElementById('colCountBadge').textContent = `${col.items.length} Exclusive Designs`;
+
+      const colRate = col.metalType === 'gold' ? JV.rates.billGold24kRate1g : JV.rates.billSilverSiliRate1g;
+      document.getElementById('colLiveRateDisplay').textContent = `${JV.formatINR(colRate, 2)} / g`;
+
+      const query = (document.getElementById('itemSearchInput')?.value || '').trim().toLowerCase();
+      const sortMode = document.getElementById('itemSortSelect')?.value || 'default';
+
+      let list = col.items.filter(it =>
+        !query || it.name.toLowerCase().includes(query) || it.desc.toLowerCase().includes(query)
+      );
+
+      if (sortMode === 'price-asc') list = [...list].sort((a, b) => getItemPrice(a) - getItemPrice(b));
+      if (sortMode === 'price-desc') list = [...list].sort((a, b) => getItemPrice(b) - getItemPrice(a));
+      if (sortMode === 'weight-desc') list = [...list].sort((a, b) => b.weight - a.weight);
+
+      const grid = document.getElementById('itemsGrid');
+      if (!list.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:40px;background:#FFF;border:1px solid var(--surface-border);border-radius:12px;color:var(--text-muted);">No jewellery pieces matched "${query}".</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(item => {
+        const isGold = item.metal === 'gold';
+        const rate = isGold ? JV.rates.billGold24kRate1g : JV.rates.billSilverSiliRate1g;
+        const metalCost = item.weight * rate;
+        const totalBill = metalCost + item.making;
+
+        return `
+          <div class="product-card jv-card-lift">
+            <div>
+              <div class="product-img-box">
+                <img src="${item.img}" alt="${item.name}" class="product-img" loading="lazy">
+                <span class="product-purity-badge">${isGold ? '24K Pure Gold' : '999 Fine Silver'}</span>
+                <span class="product-weight-badge">${item.weight.toFixed(3)}g</span>
+              </div>
+              <div style="padding:18px 20px 0;">
+                <h3 class="product-title">${item.name}</h3>
+                <p class="product-desc">${item.desc}</p>
+              </div>
+            </div>
+
+            <div style="padding:0 20px 20px;">
+              <div class="pricing-strip">
+                <div>
+                  <div class="price-sub">Live Bill Amount</div>
+                  <div class="price-main">${JV.formatINR(totalBill)}</div>
+                </div>
+                <div style="font-size:11px;color:var(--emerald);font-weight:700;">GST Included</div>
+              </div>
+
+              <div class="breakdown-row">
+                <span>Metal: ${JV.formatINR(metalCost)}</span>
+                <span>Making: ${item.making === 0 ? '<strong style="color:var(--emerald);">FREE (₹0)</strong>' : JV.formatINR(item.making)}</span>
+              </div>
+
+              <div class="product-actions">
+                <button type="button" class="btn-detail btn-specs" onclick="openSpecsModal('${item.id}')">View Specs</button>
+                <button type="button" class="btn-detail btn-bag jv-btn-sheen" onclick="addCatalogItem('${item.id}')">🛍️ Add to Bag</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addCatalogItem(itemId) {
+      const col = COLLECTIONS[currentCollectionKey];
+      const item = col?.items.find(i => i.id === itemId);
+      if (!item) return;
+      JV.addToBag({
+        id: item.id,
+        name: item.name,
+        metal: item.metal,
+        weight: item.weight,
+        making: item.making,
+        img: item.img,
+        purity: item.metal === 'silver' ? '999 Fine Silver' : '24K Pure Gold'
+      });
+      JV.openBagDrawer();
+    }
+
+    function openSpecsModal(itemId) {
+      const col = COLLECTIONS[currentCollectionKey];
+      const item = col?.items.find(i => i.id === itemId);
+      if (!item) return;
+
+      const isGold = item.metal === 'gold';
+      const rate = isGold ? JV.rates.billGold24kRate1g : JV.rates.billSilverSiliRate1g;
+      const metalCost = item.weight * rate;
+      const totalBill = metalCost + item.making;
+
+      document.getElementById('modalProductName').textContent = item.name;
+      document.getElementById('modalPurity').textContent = isGold ? '24K Pure Gold (99.9% Hallmark)' : '999 Fine Silver (99.9%)';
+      document.getElementById('modalNetWeight').textContent = item.weight.toFixed(3) + ' g';
+      document.getElementById('modalRate').textContent = `${JV.formatINR(rate, 2)} / g`;
+      document.getElementById('modalMetalValue').textContent = JV.formatINR(metalCost);
+      document.getElementById('modalMaking').textContent = item.making === 0 ? '₹0.00 (Zero Charge)' : JV.formatINR(item.making);
+      document.getElementById('modalTotalAmount').textContent = JV.formatINR(totalBill);
+
+      document.getElementById('modalAddBagBtn').onclick = () => {
+        closeSpecsModal();
+        addCatalogItem(item.id);
+      };
+      document.getElementById('modalWhatsAppBtn').onclick = () => {
+        const text = encodeURIComponent(`Hi JewelValue, I want to book: ${item.name} (${item.weight}g) for ${JV.formatINR(totalBill)} at live rate.`);
+        window.open(`https://wa.me/919898012345?text=${text}`, '_blank');
+      };
+
+      document.getElementById('specsModal').classList.add('open');
+    }
+
+    function closeSpecsModal() {
+      document.getElementById('specsModal').classList.remove('open');
+    }
+
+    document.getElementById('specsModal')?.addEventListener('click', (e) => {
+      if (e.target.id === 'specsModal') closeSpecsModal();
+    });
+
+    currentCollectionKey = getInitialCollection();
+    loadSubCollection(currentCollectionKey);
+    JV.onRatesUpdate(renderSubCollection);
+  </script>
+</body>
+</html>

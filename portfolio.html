@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Portfolio — Share Market Style Bullion & Wealth Terminal | JewelValue</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cinzel:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/jv-shared.css">
+
+  <style>
+    .ticker-bar {
+      background: #0F172A;
+      color: #E2E8F0;
+      font-size: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid #1E293B;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+    }
+    .ticker-bar::-webkit-scrollbar { display: none; }
+
+    .ticker-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+    }
+    .ticker-label { color: #94A3B8; font-weight: 600; letter-spacing: 0.04em; }
+    .ticker-val { font-weight: 700; color: #FFFFFF; font-variant-numeric: tabular-nums; }
+    .ticker-up { color: #34D399; font-weight: 700; }
+
+    .container {
+      max-width: 1240px;
+      margin: 28px auto 60px;
+      padding: 0 24px;
+      width: 100%;
+    }
+
+    .portfolio-hero {
+      background: #FFFFFF;
+      border: 1px solid var(--surface-border);
+      border-radius: 16px;
+      padding: 26px 28px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      margin-bottom: 24px;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 22px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--surface-border);
+    }
+
+    .user-profile-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .user-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1E293B, #0F172A);
+      color: #F59E0B;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 800;
+      border: 1px solid #334155;
+      font-family: 'Cinzel', serif;
+    }
+
+    .account-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      background: var(--emerald-bg);
+      color: var(--emerald);
+      border: 1px solid #A7F3D0;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .btn-buy { background: var(--emerald); color: #FFFFFF; }
+    .btn-buy:hover { background: var(--emerald-dark); transform: translateY(-1px); }
+
+    .btn-sell { background: #FFFFFF; color: var(--rose-dark); border-color: #FECDD3; }
+    .btn-sell:hover { background: var(--rose-bg); border-color: var(--rose); transform: translateY(-1px); }
+
+    .btn-outline { background: #FFFFFF; color: #334155; border-color: var(--surface-border); }
+    .btn-outline:hover { background: #F8FAFC; border-color: #CBD5E1; }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .metric-card {
+      background: #F8FAFC;
+      border: 1px solid var(--surface-border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+
+    .metric-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .metric-val {
+      font-size: 25px;
+      font-weight: 800;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric-sub {
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    .tag-green {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--emerald-bg);
+      color: var(--emerald);
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .tag-red {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--rose-bg);
+      color: var(--rose);
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .analytics-strip {
+      background: #FFFFFF;
+      border: 1px solid var(--surface-border);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .alloc-bar {
+      height: 12px;
+      border-radius: 9999px;
+      background: #E2E8F0;
+      overflow: hidden;
+      display: flex;
+      margin: 12px 0 10px;
+    }
+
+    .alloc-gold { background: linear-gradient(90deg, #D97706, #FBBF24); transition: width 0.5s var(--ease-spring); }
+    .alloc-silver { background: linear-gradient(90deg, #475569, #94A3B8); transition: width 0.5s var(--ease-spring); }
+
+    .holdings-section, .ledger-section {
+      background: #FFFFFF;
+      border: 1px solid var(--surface-border);
+      border-radius: 14px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+
+    .holdings-top {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--surface-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .table-responsive { width: 100%; overflow-x: auto; }
+
+    .holdings-table { width: 100%; border-collapse: collapse; text-align: left; }
+
+    .holdings-table th {
+      background: #F8FAFC;
+      padding: 12px 18px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border-bottom: 1px solid var(--surface-border);
+      white-space: nowrap;
+    }
+
+    .holdings-table td {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--surface-border);
+      font-size: 13.5px;
+      vertical-align: middle;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .holdings-table th.text-right, .holdings-table td.text-right { text-align: right; }
+
+    .instrument-cell { display: flex; align-items: center; gap: 12px; }
+
+    .instrument-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .icon-gold { background: #FEF3C7; }
+    .icon-silver { background: #F1F5F9; }
+
+    .btn-xs {
+      padding: 6px 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border-radius: 6px;
+      cursor: pointer;
+      border: 1px solid var(--surface-border);
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-family: inherit;
+    }
+
+    .btn-xs-buy { background: var(--emerald-bg); color: var(--emerald-dark); border-color: #A7F3D0; }
+    .btn-xs-sell { background: var(--rose-bg); color: var(--rose-dark); border-color: #FECDD3; }
+
+    .badge-buy { background: #DCFCE7; color: #15803D; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 4px; }
+    .badge-sell { background: #FFE4E6; color: #BE123C; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 4px; }
+    .badge-sip { background: #EFF6FF; color: #1D4ED8; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 4px; }
+
+    .security-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .sec-card {
+      background: #FFFFFF;
+      border: 1px solid var(--surface-border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .modal-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+      background: #F1F5F9;
+      padding: 4px;
+      border-radius: 10px;
+    }
+
+    .modal-tab-btn {
+      padding: 9px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      font-weight: 800;
+      font-size: 12.5px;
+      cursor: pointer;
+      color: var(--text-muted);
+      font-family: inherit;
+    }
+
+    .modal-tab-btn.active.buy-tab { background: var(--emerald); color: #FFFFFF; }
+    .modal-tab-btn.active.sell-tab { background: var(--rose); color: #FFFFFF; }
+
+    .form-group { margin-bottom: 14px; }
+    .form-label { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; text-transform: uppercase; }
+    .form-control { width: 100%; padding: 10px 14px; border: 1px solid var(--surface-border); border-radius: 8px; font-size: 14px; font-weight: 600; font-family: inherit; }
+
+    .order-calc-box { background: #F8FAFC; border: 1px solid var(--surface-border); border-radius: 10px; padding: 14px; margin-bottom: 16px; }
+    .order-calc-row { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px; color: var(--text-muted); }
+    .order-calc-row.total { border-top: 1px solid var(--surface-border); padding-top: 10px; margin-top: 8px; margin-bottom: 0; font-size: 15px; color: var(--text-main); }
+
+    @media (max-width: 960px) {
+      .metrics-grid { grid-template-columns: 1fr 1fr; }
+      .analytics-strip { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 540px) {
+      .metrics-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="jv-header-mount"></div>
+
+  <!-- Live Market Ticker Tape -->
+  <div class="ticker-bar">
+    <div class="ticker-inner">
+      <div class="ticker-item">
+        <span class="jv-pulse-dot"></span>
+        <span class="ticker-label">GOLD 24K RTGS:</span>
+        <span class="ticker-val" id="tickGold24k">₹15,120 / g</span>
+        <span class="ticker-up">▲ +1.42%</span>
+      </div>
+      <div class="ticker-item">
+        <span class="ticker-label">SILVER 999 SILI:</span>
+        <span class="ticker-val" id="tickSilverSili">₹206.65 / g</span>
+        <span class="ticker-up">▲ +0.94%</span>
+      </div>
+      <div class="ticker-item">
+        <span class="ticker-label">SILVER 98.2 CHORSA:</span>
+        <span class="ticker-val" id="tickSilverChorsa">₹202.94 / g</span>
+      </div>
+      <div class="ticker-item">
+        <span class="ticker-label">USD / INR:</span>
+        <span class="ticker-val" id="tickUsdInr">₹94.969</span>
+      </div>
+      <div class="ticker-item">
+        <span class="ticker-label">GOLD SPOT:</span>
+        <span class="ticker-val" id="tickGoldSpot">$4,165.48</span>
+      </div>
+      <div class="ticker-item">
+        <span class="ticker-label">SILVER SPOT:</span>
+        <span class="ticker-val" id="tickSilverSpot">$57.00</span>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+
+    <!-- PORTFOLIO HERO -->
+    <div class="portfolio-hero" data-reveal>
+      <div class="hero-top">
+        <div class="user-profile-meta">
+          <div class="user-avatar" id="portAvatar">AM</div>
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span style="font-size:18px;font-weight:800;" id="portOwnerName">Anand V. Mehta</span>
+              <span class="account-badge">✓ KYC VERIFIED</span>
+            </div>
+            <div style="font-size:12px;color:var(--text-muted);margin-top:2px;" id="portOwnerSub">
+              Account: JV-8412-IN • Brink's Locker: JV-8412-BRINKS • Wallet: ₹1,25,000
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <button type="button" class="btn btn-buy jv-btn-sheen" id="btnOpenBuyModal">+ Invest / Buy Bullion</button>
+          <button type="button" class="btn btn-sell" id="btnOpenSellModal">− Sell / Redeem Cash</button>
+          <button type="button" class="btn btn-outline" id="btnDeliveryModal">🚚 Doorstep Delivery</button>
+          <a href="profile.html" class="btn btn-outline">👤 Profile & SIP</a>
+        </div>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-title"><span>Current Value</span><span>💼</span></div>
+          <div class="metric-val" id="metricCurrentVal">₹2,76,194</div>
+          <div class="metric-sub" style="color: var(--text-muted);">Live Market Valuation</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-title"><span>Invested Amount</span><span>💰</span></div>
+          <div class="metric-val" id="metricInvestedVal">₹2,43,013</div>
+          <div class="metric-sub" style="color: var(--text-muted);">Total Cost Basis Deployed</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-title"><span>Total Returns (P&L)</span><span>📈</span></div>
+          <div class="metric-val" id="metricTotalPL" style="color: var(--emerald);">+₹33,181</div>
+          <div class="metric-sub"><span class="tag-green" id="metricTotalPLPct">▲ +13.65% All Time</span></div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-title"><span>Today's Gain (1D)</span><span>⚡</span></div>
+          <div class="metric-val" id="metricDayPL" style="color: var(--emerald);">+₹2,690</div>
+          <div class="metric-sub"><span class="tag-green" id="metricDayPLPct">▲ +0.97% Today</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ALLOCATION & SWARNA SIP STRIP -->
+    <div class="analytics-strip" data-reveal>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:14px;font-weight:800;">Portfolio Asset Allocation</span>
+          <span style="font-size:12px;color:var(--text-muted);" id="allocRatioText">Gold 81% • Silver 19%</span>
+        </div>
+        <div class="alloc-bar">
+          <div class="alloc-gold" id="allocGoldBar" style="width:81%;"></div>
+          <div class="alloc-silver" id="allocSilverBar" style="width:19%;"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-muted);">
+          <span>🪙 24K Gold: <strong id="allocGoldVal" style="color:var(--gold-dark);">₹2,24,532</strong></span>
+          <span>🥈 999 Silver: <strong id="allocSilverVal" style="color:var(--text-main);">₹51,663</strong></span>
+        </div>
+      </div>
+
+      <div style="background:#F8FAFC;border:1px solid var(--surface-border);border-radius:10px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;">
+        <div>
+          <div style="font-size:11px;font-weight:800;color:var(--blue);text-transform:uppercase;">Swarna SIP Auto-Invest</div>
+          <div style="font-size:14px;font-weight:800;margin-top:2px;" id="portSipSummary">₹15,000 / mo • Active (+3% Bonus)</div>
+          <div style="font-size:11.5px;color:var(--text-muted);">Next auto-debit: <span id="portSipNext">05 Jan 2027</span></div>
+        </div>
+        <a href="profile.html#sip" class="btn-xs" style="background:#EFF6FF;color:#1D4ED8;border-color:#BFDBFE;">Manage →</a>
+      </div>
+    </div>
+
+    <!-- HOLDINGS TABLE -->
+    <div class="holdings-section" data-reveal>
+      <div class="holdings-top">
+        <div>
+          <h2 style="font-size: 17px; font-weight: 800;">Bullion Holdings (2 Instruments)</h2>
+          <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">Real-time valuation synced with live wholesale settlement rates</div>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button type="button" class="btn-xs" onclick="JV.resetState()">↺ Reset Demo</button>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="holdings-table">
+          <thead>
+            <tr>
+              <th>Instrument</th>
+              <th class="text-right">Holdings</th>
+              <th class="text-right">Avg. Buy Price</th>
+              <th class="text-right">Invested</th>
+              <th class="text-right">LTP (Live)</th>
+              <th class="text-right">Current Value</th>
+              <th class="text-right">Total P&L</th>
+              <th class="text-right">1D Gain</th>
+              <th class="text-right">Quick Trade</th>
+            </tr>
+          </thead>
+          <tbody id="holdingsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TRADE HISTORY LEDGER -->
+    <div class="ledger-section" data-reveal>
+      <div class="holdings-top">
+        <div>
+          <h2 style="font-size: 17px; font-weight: 800;">Trade History & Order Ledger</h2>
+          <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">Audit trail of bullion buys, sells, SIP allocations, jewellery redemptions & deliveries</div>
+        </div>
+        <button type="button" class="btn-xs" onclick="exportTradeHistory()">⬇ Export Ledger (CSV)</button>
+      </div>
+
+      <div class="table-responsive">
+        <table class="holdings-table">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Date & Time</th>
+              <th>Type</th>
+              <th>Instrument</th>
+              <th class="text-right">Quantity</th>
+              <th class="text-right">Execution Price</th>
+              <th class="text-right">Total Amount</th>
+              <th class="text-right">Status</th>
+              <th class="text-right">Contract Note</th>
+            </tr>
+          </thead>
+          <tbody id="tradeLedgerBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SECURITY STRIP -->
+    <div class="security-bar" data-reveal>
+      <div class="sec-card">
+        <div style="font-size:24px;">🔒</div>
+        <div>
+          <div style="font-weight:800;font-size:14px;">100% Insured Custody</div>
+          <div style="font-size:12.5px;color:var(--text-muted);margin-top:2px;">Underwritten by Lloyd's of London with Brink's India secure vaulting.</div>
+        </div>
+      </div>
+      <div class="sec-card">
+        <div style="font-size:24px;">✨</div>
+        <div>
+          <div style="font-weight:800;font-size:14px;">99.9% BIS Hallmarked</div>
+          <div style="font-size:12.5px;color:var(--text-muted);margin-top:2px;">Guaranteed purity certs issued with every trade order.</div>
+        </div>
+      </div>
+      <div class="sec-card">
+        <div style="font-size:24px;">⚡</div>
+        <div>
+          <div style="font-weight:800;font-size:14px;">Instant Cash Liquidity</div>
+          <div style="font-size:12.5px;color:var(--text-muted);margin-top:2px;">Redeem straight to your RTGS / IMPS bank account or wallet.</div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- TRADE MODAL -->
+  <div class="jv-modal-overlay" id="tradeModal">
+    <div class="jv-modal-card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+        <h3 style="font-size: 18px; font-weight: 800;">Execute Bullion Trade</h3>
+        <button type="button" onclick="closeTradeModal()" style="background: none; border: none; font-size: 24px; cursor: pointer; color: var(--text-muted);">&times;</button>
+      </div>
+
+      <div class="modal-tabs">
+        <button type="button" id="tabModalBuy" class="modal-tab-btn active buy-tab" onclick="switchTradeMode('BUY')">BUY (INVEST)</button>
+        <button type="button" id="tabModalSell" class="modal-tab-btn sell-tab" onclick="switchTradeMode('SELL')">SELL (REDEEM CASH)</button>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">
+          <span>SELECT INSTRUMENT</span>
+          <span id="modalLiveRateBadge" style="color: var(--emerald);">LTP: ₹15,120 / g</span>
+        </label>
+        <select id="tradeAssetSelect" class="form-control" onchange="onAssetSelectChange()">
+          <option value="GOLD_24K">GOLD 24K (999 Pure RTGS)</option>
+          <option value="SILVER_999">SILVER 999 SILI RTGS</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <div class="form-label">
+          <span>ORDER QUANTITY</span>
+          <span style="display: flex; gap: 8px;">
+            <a href="#" onclick="setOrderUnit('GRAMS'); return false;" id="unitBtnGrams" style="color: var(--gold-dark); font-weight: 800;">In Grams</a>
+            <span>|</span>
+            <a href="#" onclick="setOrderUnit('INR'); return false;" id="unitBtnInr" style="color: var(--text-muted);">In Rupees (₹)</a>
+          </span>
+        </div>
+        <div style="position: relative;">
+          <input type="number" id="tradeQuantityInput" class="form-control" placeholder="e.g. 5.000" step="any" oninput="calculateOrderPreview()">
+          <span id="unitSuffix" style="position: absolute; right: 14px; top: 11px; font-weight: 700; color: var(--text-muted); font-size: 13px;">g</span>
+        </div>
+      </div>
+
+      <div class="order-calc-box">
+        <div class="order-calc-row"><span>Live Execution LTP</span><strong id="calcLtp">₹15,120.00 / g</strong></div>
+        <div class="order-calc-row"><span>Calculated Quantity</span><strong id="calcGrams">0.000 g</strong></div>
+        <div class="order-calc-row"><span>Brokerage / Platform Fee</span><span style="color: var(--emerald); font-weight: 700;">₹0.00 (Zero Fee)</span></div>
+        <div class="order-calc-row total"><span id="calcTotalLabel">Total Payable (incl. GST)</span><strong id="calcTotalAmount">₹0</strong></div>
+      </div>
+
+      <button type="button" class="btn btn-buy jv-btn-sheen" id="btnSubmitTrade" style="width: 100%; padding: 13px; font-size: 14px;" onclick="executeTradeOrder()">
+        Confirm & Execute Buy Order
+      </button>
+    </div>
+  </div>
+
+  <!-- DELIVERY MODAL -->
+  <div class="jv-modal-overlay" id="deliveryModal">
+    <div class="jv-modal-card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+        <h3 style="font-size: 18px; font-weight: 800;">Request Armored Physical Delivery</h3>
+        <button type="button" onclick="closeDeliveryModal()" style="background: none; border: none; font-size: 24px; cursor: pointer; color: var(--text-muted);">&times;</button>
+      </div>
+      <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;">
+        Convert your digital 24K bullion balance into tamper-proof Swiss Minted bars delivered via Brink's Armored Transit.
+      </p>
+      <div class="form-group">
+        <label class="form-label">Available Vault Gold</label>
+        <input type="text" id="deliveryAvailGold" class="form-control" readonly style="background: #F8FAFC;">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Quantity to Deliver (grams)</label>
+        <input type="number" id="deliveryGramsInput" class="form-control" placeholder="e.g. 5.000" step="0.001" min="0.5">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Delivery Address & Pincode</label>
+        <textarea id="deliveryAddress" class="form-control" rows="2"></textarea>
+      </div>
+      <button type="button" class="btn btn-buy jv-btn-sheen" style="width: 100%; padding: 12px;" onclick="confirmDeliveryRequest()">
+        Submit Armored Delivery Request
+      </button>
+    </div>
+  </div>
+
+  <div id="jv-footer-mount"></div>
+
+  <script src="js/jv-core.js"></script>
+  <script>
+    JV.mountChrome('portfolio');
+    JV.startLiveTicker();
+
+    let currentTradeMode = 'BUY';
+    let currentOrderUnit = 'GRAMS';
+
+    function updateTicker() {
+      const r = JV.rates;
+      document.getElementById('tickGold24k').textContent = `${JV.formatINR(r.billGold24kRate1g, 2)} / g`;
+      document.getElementById('tickSilverSili').textContent = `${JV.formatINR(r.billSilverSiliRate1g, 2)} / g`;
+      document.getElementById('tickSilverChorsa').textContent = `${JV.formatINR(r.billSilverChorsaRate1g, 2)} / g`;
+      document.getElementById('tickUsdInr').textContent = `₹${r.usdInr.toFixed(3)}`;
+      document.getElementById('tickGoldSpot').textContent = JV.formatUSD(r.goldSpotUSD);
+      document.getElementById('tickSilverSpot').textContent = JV.formatUSD(r.silverSpotUSD);
+    }
+
+    function renderAll() {
+      const s = JV.state;
+      const r = JV.rates;
+      const p = s.profile;
+
+      const initials = (p.name || 'AM').trim().split(/\s+/).map(x => x[0]).slice(0, 2).join('').toUpperCase();
+      document.getElementById('portAvatar').textContent = initials;
+      document.getElementById('portOwnerName').textContent = p.name;
+      document.getElementById('portOwnerSub').textContent = `Account: ${p.accountId} • Brink's Locker: ${p.lockerId} • Wallet: ${JV.formatINR(s.cashBalance)}`;
+      document.getElementById('portSipSummary').textContent = `${JV.formatINR(p.sip.monthlyINR)} / mo • ${p.sip.enabled ? 'Active (+3% Bonus)' : 'Paused'}`;
+      document.getElementById('portSipNext').textContent = p.sip.nextDate;
+
+      let totalCurrentVal = 0;
+      let totalInvestedVal = 0;
+      let goldVal = 0;
+      let silverVal = 0;
+      let totalDayGain = 0;
+
+      const tbody = document.getElementById('holdingsTableBody');
+      tbody.innerHTML = '';
+
+      s.holdings.forEach(item => {
+        const ltp = item.id === 'GOLD_24K' ? r.billGold24kRate1g : r.billSilverSiliRate1g;
+        const currentVal = item.grams * ltp;
+        const invested = item.grams * item.avgBuyPricePerGram;
+        const pl = currentVal - invested;
+        const plPct = invested > 0 ? (pl / invested) * 100 : 0;
+        const dayPct = item.id === 'GOLD_24K' ? 0.0096 : 0.0112;
+        const dayGain = currentVal * dayPct;
+
+        totalCurrentVal += currentVal;
+        totalInvestedVal += invested;
+        totalDayGain += dayGain;
+        if (item.id === 'GOLD_24K') goldVal += currentVal;
+        else silverVal += currentVal;
+
+        const isProfit = pl >= 0;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>
+            <div class="instrument-cell">
+              <div class="instrument-icon ${item.id === 'GOLD_24K' ? 'icon-gold' : 'icon-silver'}">${item.id === 'GOLD_24K' ? '🪙' : '🥈'}</div>
+              <div>
+                <div style="font-weight:800;">${item.name}</div>
+                <div style="font-size:11px;color:var(--text-muted);font-weight:700;">${item.ticker} • ALLOCATED</div>
+              </div>
+            </div>
+          </td>
+          <td class="text-right" style="font-weight:700;">${JV.formatGrams(item.grams)}</td>
+          <td class="text-right" style="color:var(--text-muted);">${JV.formatINR(item.avgBuyPricePerGram, 2)} / g</td>
+          <td class="text-right" style="font-weight:600;">${JV.formatINR(invested)}</td>
+          <td class="text-right" style="font-weight:800;color:var(--gold-dark);">${JV.formatINR(ltp, 2)} / g</td>
+          <td class="text-right" style="font-weight:800;">${JV.formatINR(currentVal)}</td>
+          <td class="text-right" style="color:${isProfit ? 'var(--emerald)' : 'var(--rose)'};font-weight:700;">
+            <div>${isProfit ? '+' : ''}${JV.formatINR(pl)}</div>
+            <div style="font-size:11px;">(${isProfit ? '+' : ''}${plPct.toFixed(2)}%)</div>
+          </td>
+          <td class="text-right" style="color:var(--emerald);font-weight:700;">
+            <div>+${JV.formatINR(dayGain)}</div>
+            <div style="font-size:11px;">(+${(dayPct * 100).toFixed(2)}%)</div>
+          </td>
+          <td class="text-right">
+            <button type="button" class="btn-xs btn-xs-buy" onclick="openTradeModalWithAsset('${item.id}', 'BUY')">Buy</button>
+            <button type="button" class="btn-xs btn-xs-sell" onclick="openTradeModalWithAsset('${item.id}', 'SELL')">Sell</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const overallPL = totalCurrentVal - totalInvestedVal;
+      const overallPct = totalInvestedVal > 0 ? (overallPL / totalInvestedVal) * 100 : 0;
+
+      document.getElementById('metricCurrentVal').textContent = JV.formatINR(totalCurrentVal);
+      document.getElementById('metricInvestedVal').textContent = JV.formatINR(totalInvestedVal);
+
+      const plEl = document.getElementById('metricTotalPL');
+      const plPctEl = document.getElementById('metricTotalPLPct');
+      plEl.textContent = (overallPL >= 0 ? '+' : '') + JV.formatINR(overallPL);
+      plEl.style.color = overallPL >= 0 ? 'var(--emerald)' : 'var(--rose)';
+      plPctEl.className = overallPL >= 0 ? 'tag-green' : 'tag-red';
+      plPctEl.textContent = `${overallPL >= 0 ? '▲ +' : '▼ '}${overallPct.toFixed(2)}% All Time`;
+
+      document.getElementById('metricDayPL').textContent = '+' + JV.formatINR(totalDayGain);
+      const dPct = totalCurrentVal > 0 ? (totalDayGain / totalCurrentVal) * 100 : 0;
+      document.getElementById('metricDayPLPct').textContent = `▲ +${dPct.toFixed(2)}% Today`;
+
+      const goldPct = totalCurrentVal > 0 ? Math.round((goldVal / totalCurrentVal) * 100) : 100;
+      const silverPct = 100 - goldPct;
+      document.getElementById('allocGoldBar').style.width = goldPct + '%';
+      document.getElementById('allocSilverBar').style.width = silverPct + '%';
+      document.getElementById('allocRatioText').textContent = `Gold ${goldPct}% • Silver ${silverPct}%`;
+      document.getElementById('allocGoldVal').textContent = JV.formatINR(goldVal);
+      document.getElementById('allocSilverVal').textContent = JV.formatINR(silverVal);
+
+      document.getElementById('deliveryAvailGold').value = JV.formatGrams(JV.getGoldHolding().grams);
+      const defAddr = (p.addresses.find(a => a.isDefault) || p.addresses[0] || {}).line || '';
+      if (!document.getElementById('deliveryAddress').value) {
+        document.getElementById('deliveryAddress').value = defAddr;
+      }
+
+      renderTradeLedger();
+    }
+
+    function renderTradeLedger() {
+      const tbody = document.getElementById('tradeLedgerBody');
+      tbody.innerHTML = '';
+      JV.state.ledger.slice().reverse().forEach(row => {
+        let badge = 'badge-buy';
+        if (row.type === 'SELL' || row.type === 'DELIVERY') badge = 'badge-sell';
+        else if (row.type === 'SIP' || row.type === 'JEWELLERY') badge = 'badge-sip';
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td style="font-family:ui-monospace,monospace;font-weight:700;color:#475569;">#${row.orderId}</td>
+          <td style="color:var(--text-muted);font-size:12px;">${row.date}</td>
+          <td><span class="${badge}">${row.type}</span></td>
+          <td style="font-weight:700;">${row.instrument}</td>
+          <td class="text-right" style="font-weight:700;">${row.type === 'SELL' || row.type === 'DELIVERY' ? '−' : '+'}${JV.formatGrams(row.grams)}</td>
+          <td class="text-right" style="color:var(--text-muted);">${JV.formatINR(row.rate, 2)} / g</td>
+          <td class="text-right" style="font-weight:800;">${JV.formatINR(row.total)}</td>
+          <td class="text-right"><span style="color:var(--emerald);font-weight:700;font-size:11.5px;">✓ ${row.status}</span></td>
+          <td class="text-right"><button type="button" class="btn-xs" onclick="JV.openContractNote('${row.orderId}')">📄 View</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function openTradeModalWithAsset(assetId, mode) {
+      document.getElementById('tradeAssetSelect').value = assetId;
+      switchTradeMode(mode);
+      document.getElementById('tradeModal').classList.add('open');
+      onAssetSelectChange();
+    }
+
+    function closeTradeModal() {
+      document.getElementById('tradeModal').classList.remove('open');
+    }
+
+    function switchTradeMode(mode) {
+      currentTradeMode = mode;
+      const tabBuy = document.getElementById('tabModalBuy');
+      const tabSell = document.getElementById('tabModalSell');
+      const submitBtn = document.getElementById('btnSubmitTrade');
+      const calcTotalLabel = document.getElementById('calcTotalLabel');
+
+      if (mode === 'BUY') {
+        tabBuy.className = 'modal-tab-btn active buy-tab';
+        tabSell.className = 'modal-tab-btn sell-tab';
+        submitBtn.style.background = 'var(--emerald)';
+        submitBtn.textContent = 'Confirm & Execute Buy Order';
+        calcTotalLabel.textContent = 'Total Payable (incl. GST)';
+      } else {
+        tabBuy.className = 'modal-tab-btn buy-tab';
+        tabSell.className = 'modal-tab-btn active sell-tab';
+        submitBtn.style.background = 'var(--rose)';
+        submitBtn.textContent = 'Confirm & Execute Sell (Credit Wallet)';
+        calcTotalLabel.textContent = 'Net Cash Receivable';
+      }
+      calculateOrderPreview();
+    }
+
+    function setOrderUnit(unit) {
+      currentOrderUnit = unit;
+      document.getElementById('unitBtnGrams').style.color = unit === 'GRAMS' ? 'var(--gold-dark)' : 'var(--text-muted)';
+      document.getElementById('unitBtnInr').style.color = unit === 'INR' ? 'var(--gold-dark)' : 'var(--text-muted)';
+      document.getElementById('unitSuffix').textContent = unit === 'GRAMS' ? 'g' : '₹';
+      calculateOrderPreview();
+    }
+
+    function onAssetSelectChange() {
+      const asset = document.getElementById('tradeAssetSelect').value;
+      const ltp = asset === 'GOLD_24K' ? JV.rates.billGold24kRate1g : JV.rates.billSilverSiliRate1g;
+      document.getElementById('modalLiveRateBadge').textContent = `LTP: ${JV.formatINR(ltp, 2)} / g`;
+      document.getElementById('calcLtp').textContent = `${JV.formatINR(ltp, 2)} / g`;
+      calculateOrderPreview();
+    }
+
+    function calculateOrderPreview() {
+      const asset = document.getElementById('tradeAssetSelect').value;
+      const ltp = asset === 'GOLD_24K' ? JV.rates.billGold24kRate1g : JV.rates.billSilverSiliRate1g;
+      const val = parseFloat(document.getElementById('tradeQuantityInput').value) || 0;
+      const grams = currentOrderUnit === 'GRAMS' ? val : (ltp > 0 ? val / ltp : 0);
+      const total = currentOrderUnit === 'GRAMS' ? val * ltp : val;
+      document.getElementById('calcGrams').textContent = JV.formatGrams(grams);
+      document.getElementById('calcTotalAmount').textContent = JV.formatINR(total);
+    }
+
+    function executeTradeOrder() {
+      const asset = document.getElementById('tradeAssetSelect').value;
+      const ltp = asset === 'GOLD_24K' ? JV.rates.billGold24kRate1g : JV.rates.billSilverSiliRate1g;
+      const val = parseFloat(document.getElementById('tradeQuantityInput').value) || 0;
+      if (val <= 0) {
+        JV.showToast('Please enter a valid quantity or amount greater than 0.', 'error');
+        return;
+      }
+      const grams = currentOrderUnit === 'GRAMS' ? val : +(val / ltp).toFixed(4);
+      const res = currentTradeMode === 'BUY' ? JV.buyBullion(asset, grams) : JV.sellBullion(asset, grams);
+
+      if (!res.ok) {
+        JV.showToast(res.error, 'error');
+        return;
+      }
+
+      document.getElementById('tradeQuantityInput').value = '';
+      closeTradeModal();
+      renderAll();
+      JV.showToast(`${currentTradeMode} Executed! ${JV.formatGrams(grams)} • Order #${res.entry.orderId}`, 'success');
+    }
+
+    function openDeliveryModal() {
+      document.getElementById('deliveryAvailGold').value = JV.formatGrams(JV.getGoldHolding().grams);
+      document.getElementById('deliveryModal').classList.add('open');
+    }
+
+    function closeDeliveryModal() {
+      document.getElementById('deliveryModal').classList.remove('open');
+    }
+
+    function confirmDeliveryRequest() {
+      const g = parseFloat(document.getElementById('deliveryGramsInput').value) || 0;
+      const addr = document.getElementById('deliveryAddress').value.trim();
+      const res = JV.requestDelivery(g, addr);
+      if (!res.ok) {
+        JV.showToast(res.error, 'error');
+        return;
+      }
+      closeDeliveryModal();
+      renderAll();
+      JV.showToast(`Armored Dispatch #${res.dlvId} scheduled for ${JV.formatGrams(g)}!`, 'success');
+    }
+
+    function exportTradeHistory() {
+      let csv = 'Order ID,Date,Type,Instrument,Quantity(g),Rate,Total(INR),Status\n';
+      JV.state.ledger.forEach(r => {
+        csv += `${r.orderId},${r.date},${r.type},"${r.instrument}",${r.grams},${r.rate},${r.total},${r.status}\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `JewelValue_Trade_Ledger_${Date.now()}.csv`;
+      a.click();
+      JV.showToast('Trade ledger CSV exported.', 'success');
+    }
+
+    document.getElementById('btnOpenBuyModal').addEventListener('click', () => openTradeModalWithAsset('GOLD_24K', 'BUY'));
+    document.getElementById('btnOpenSellModal').addEventListener('click', () => openTradeModalWithAsset('GOLD_24K', 'SELL'));
+    document.getElementById('btnDeliveryModal').addEventListener('click', openDeliveryModal);
+    document.getElementById('tradeModal').addEventListener('click', (e) => { if (e.target.id === 'tradeModal') closeTradeModal(); });
+    document.getElementById('deliveryModal').addEventListener('click', (e) => { if (e.target.id === 'deliveryModal') closeDeliveryModal(); });
+
+    JV.onRatesUpdate(() => { updateTicker(); renderAll(); });
+    JV.onStateUpdate(renderAll);
+  </script>
+</body>
+</html>

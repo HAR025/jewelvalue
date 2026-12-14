@@ -13,46 +13,71 @@ const DATA = {
     lastFetchedTime: null
   },
 
-  // Live Formula State (updated dynamically from live APIs)
+  // Live Wholesale Bullion Stream Config (Rajkot GOLD 999 IMP RTGS + 500 is Bill Rate with GST included)
+  bullionFeedConfig: {
+    enabled: true,                         // Live Bullion feed stream active
+    source: 'Wholesale Bullion Stream (GOLD 999 IMP RTGS Bill Rate)',
+    spread: 500,                           // +500 applied directly to wholesale rate
+    includeGST: true,                      // RTGS rate is bill rate, GST is already included
+    gstPercent: 3,
+    pollIntervalMs: 10000,                 // Auto-refresh every 10 seconds
+    lastBullionRaw: 150700,
+    base10gWithSpread: 151200,             // 150700 + 500 = 151200 (Total Bill Rate)
+    rate24k10gWithGST: 151200,             // Total 10g Bill Rate
+    rate24k1gWithGST: 15120.00,            // ₹15,120.00 / gram
+    pureMetal10g: 146796.12,               // 151200 / 1.03 (Net metal pre-GST)
+    gstAmount10g: 4403.88                  // 3% GST included inside bill rate
+  },
+
+  // 24h Prior Market Baseline (for calculating real live market change %)
+  marketBaseline: {
+    spotUSD: 4108.00,
+    usdInr: 94.80,
+    landed10g: 149200.00                   // Baseline benchmark
+  },
+
+  // Formula State (Dynamic Wholesale + 500 Bill Rate with GST already included)
   formulaState: {
-    goldSpotUSD: 4148.50,         // Live $/oz
-    usdInrRate: 95.32,            // Live USD to INR
-    usdPerGram: 133.377,          // goldSpotUSD / 31.1035
-    inrPerGramBase: 12713.41,     // usdPerGram * usdInrRate
-    inr10gBase: 127134.10,        // inrPerGramBase * 10
-    duty10g: 20977.13,            // inr10gBase * 16.5%
-    landed10g: 148111.23,         // inr10gBase + duty10g
-    landedPerGram24k: 14811.12    // landed10g / 10
+    goldSpotUSD: 4165.48,         // Live $/oz
+    usdInrRate: 94.969,           // Live USD to INR
+    usdPerGram: 133.923,
+    inrPerGramBase: 14679.61,     // Net pure metal per gram (pre-GST)
+    inr10gBase: 146796.12,        // Net pure metal 10g (pre-GST)
+    duty10g: 21159.66,
+    pureMetal10g: 146796.12,      // Net pure metal 10g
+    gst10g: 4403.88,              // 3% GST portion included
+    landed10g: 151200.00,         // Final Bill Rate for 10g (Wholesale Bullion + 500)
+    landedPerGram24k: 15120.00    // Final Bill Rate per gram (Wholesale Bullion + 500)
   },
 
   initialRates: {
     '24K': {
       label: '24K Gold',
       purity: '99.9% Pure Swiss Bullion',
-      buyINR: 14811.12,
-      sellINR: 14663.00,
+      buyINR: 15120.00,
+      sellINR: 14968.80,
       change24h: +1.42
     },
     '22K': {
       label: '22K Gold',
       purity: '91.6% BIS 916 Hallmark',
-      buyINR: 13567.00,
-      sellINR: 13431.00,
-      change24h: +1.28
+      buyINR: 13860.00,
+      sellINR: 13721.40,
+      change24h: +1.42
     },
     '18K': {
       label: '18K Gold',
       purity: '75.0% Diamond Setting Gold',
-      buyINR: 11108.00,
-      sellINR: 10996.00,
-      change24h: +0.95
+      buyINR: 11340.00,
+      sellINR: 11226.60,
+      change24h: +1.42
     },
     'SILVER': {
       label: '999 Silver',
       purity: '99.9% Fine Bullion Silver',
-      buyINR: 105.50,
-      sellINR: 103.00,
-      change24h: +2.15
+      buyINR: 108.67,
+      sellINR: 106.00,
+      change24h: +0.50
     }
   },
 
@@ -154,3 +179,7 @@ const DATA = {
     ]
   }
 };
+
+// Aliases for compatibility
+DATA.banshreeConfig = DATA.bullionFeedConfig;
+
